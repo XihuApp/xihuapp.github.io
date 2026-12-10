@@ -5,8 +5,8 @@ GitHub Pages serves the generated files in the repo root as they are; no build s
 """
 import json, html, datetime, pathlib
 
-NAME = 'Aakhor'                      # working name; change when the real name is chosen
-BASE = 'https://aakhorapp.github.io/'
+NAME = 'Xihu'
+BASE = 'https://xihuapp.github.io/'
 EMAIL = 'tridipchoudhury88@gmail.com'
 DEV = 'Tridip Choudhury'
 UPDATED = '10 December 2026'
@@ -70,6 +70,7 @@ APP = {
 
 FAQ = [
     (f'What is {NAME}?', f'{NAME} is an app for children, and anyone starting out, to learn to read and write the Assamese alphabet. Each letter sits on a lily pad along the Brahmaputra: you hear it, trace it with a finger, meet a word that starts with it and play a short game. Reviews on river islands bring back letters from earlier units so they stick.'),
+    ('Why is it called Xihu?', 'Xihu (শিহু, said roughly “hee-hoo”) is what people in Assam call the Ganges river dolphin, which lives in the Brahmaputra and is Assam’s state aquatic animal. In the app, Xihu is the friendly guide who swims along the river of letters.'),
     ('Who is it for?', 'Children about 7 to 16 who grow up with Assamese at home, often outside Assam, and want to read it too. Younger children can play with a grown-up. Adults learning the script are welcome.'),
     ('Which letters are in the beta?', 'The vowels অ to ঔ and the first row of consonants, ক খ গ ঘ ঙ. More units, the rest of the consonants, vowel signs, numbers and joined letters will follow.'),
     ('How are the letters taught?', 'Every letter follows the same short path: listen, watch the strokes, trace them, find the letter and its word, then a quick test. A grown-up can let a child who already knows a letter take the test straight away.'),
@@ -121,7 +122,7 @@ index_body = f'''
 {''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQ)}
 </section>
 
-<section class="closing"><p class="eyebrow">{NAME}</p><h2><span class="as" lang="as">আখৰ</span> means letters.</h2><p>Made by {DEV} for his own child, and for every child who hears Assamese at home. Questions or ideas? <a href="support.html">Get in touch.</a></p></section>
+<section class="closing"><p class="eyebrow">{NAME}</p><h2><span class="as" lang="as">শিহু</span>, the river dolphin.</h2><p>Xihu is the Assamese name for the Ganges river dolphin, Assam’s state aquatic animal. In the app, Xihu swims beside every child down the Brahmaputra, waiting at the next letter. Made by {DEV} for his own child, and for every child who hears Assamese at home. Questions or ideas? <a href="support.html">Get in touch.</a></p></section>
 '''
 
 faq_ld = {'@type': 'FAQPage', '@id': BASE + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}

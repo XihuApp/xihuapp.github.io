@@ -1,8 +1,8 @@
-# Aakhor
+# Xihu
 
-> Aakhor is a kids app (iOS and Android, in beta) for learning to read and write the Assamese alphabet. Letters are taught along a map of the Brahmaputra river: hear, trace, find and test each letter, with reviews that repeat earlier units. It also has Aita's stories (folk tales from Lakshminath Bezbaroa's Burhi Aair Xadhu, retold in English) and collectable facts about Assam. No ads, accounts, analytics or tracking; works offline. Made by Tridip Choudhury.
+> Xihu is a kids app (iOS and Android, in beta) for learning to read and write the Assamese alphabet. Letters are taught along a map of the Brahmaputra river: hear, trace, find and test each letter, with reviews that repeat earlier units. It also has Aita's stories (folk tales from Lakshminath Bezbaroa's Burhi Aair Xadhu, retold in English) and collectable facts about Assam. No ads, accounts, analytics or tracking; works offline. Made by Tridip Choudhury.
 
-- [Home](https://aakhorapp.github.io/): what the app does, letters in the beta, FAQ
-- [About](https://aakhorapp.github.io/about.html): why it exists, content sources, the maker
-- [Support](https://aakhorapp.github.io/support.html): help and beta feedback
-- [Privacy](https://aakhorapp.github.io/privacy.html): collects no data; made for children
+- [Home](https://xihuapp.github.io/): what the app does, letters in the beta, FAQ
+- [About](https://xihuapp.github.io/about.html): why it exists, content sources, the maker
+- [Support](https://xihuapp.github.io/support.html): help and beta feedback
+- [Privacy](https://xihuapp.github.io/privacy.html): collects no data; made for children

@@ -1,6 +1,6 @@
-# Aakhor website
+# Xihu website
 
-The public site for the Aakhor app (working name): home, about, support and the privacy policy that
+The public site for Xihu (the app was called Aakhor while in development): home, about, support and the privacy policy that
 the App Store and Google Play link to. Plain HTML and CSS on GitHub Pages, like the TimeFlew site.
 
 ## Edit
@@ -14,15 +14,15 @@ python3 tools/build.py
 
 Commit the generated `.html`, `sitemap.xml`, `robots.txt` and `llms.txt` with the change.
 
-Renaming the app: change `NAME` and `BASE` at the top of `tools/build.py`, rebuild, and update
-`SITE_URL` in the app (`src/core/config.ts`).
+Renaming: change `NAME` and `BASE` at the top of `tools/build.py`, rebuild, and update `SITE_URL` in
+the app (`src/core/config.ts`) and the URLs in its `release/settings.json`.
 
 ## Publish (once)
 
-1. On GitHub, create an organisation for the app (like TimeFlewApp), e.g. `AakhorApp`.
-2. Create the repo `aakhorapp.github.io` in it (public), and push this folder to `main`.
+1. On GitHub, create an organisation for the app (like TimeFlewApp), `XihuApp`.
+2. Create the repo `xihuapp.github.io` in it (public), and push this folder to `main`.
 3. Settings → Pages → Deploy from a branch → `main` / root. The site appears at
-   https://aakhorapp.github.io/ within a minute or two.
+   https://xihuapp.github.io/ within a minute or two.
 4. Search Console: add the URL-prefix property, verify with the HTML file Google gives you (commit it
    to the root and never delete it), then submit `sitemap.xml`. Same steps as TimeFlew
    (`pointless-app/release/launch/SEARCH-CONSOLE.md`).
