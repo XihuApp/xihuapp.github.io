@@ -1,0 +1,223 @@
+"""Builds the site's HTML pages. Edit the text here, then run: python3 tools/build.py
+
+Name and address live in two lines below, so renaming the app is a one-line change.
+GitHub Pages serves the generated files in the repo root as they are; no build step runs there.
+"""
+import json, html, datetime, pathlib
+
+NAME = 'Aakhor'                      # working name; change when the real name is chosen
+BASE = 'https://aakhorapp.github.io/'
+EMAIL = 'tridipchoudhury88@gmail.com'
+DEV = 'Tridip Choudhury'
+UPDATED = '10 December 2026'
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+def esc(s): return html.escape(s, quote=True)
+
+def page(file, title, desc, kind, body, extra_ld=None, social_alt=None):
+    url = BASE + ('' if file == 'index.html' else file)
+    graph = [
+        {'@type': 'WebSite', '@id': BASE + '#website', 'url': BASE, 'name': NAME, 'inLanguage': 'en', 'publisher': {'@id': BASE + '#creator'}},
+        {'@type': 'Person', '@id': BASE + '#creator', 'name': DEV, 'url': BASE + 'about.html'},
+        {'@type': kind, '@id': url + '#page', 'url': url, 'name': title, 'description': desc, 'inLanguage': 'en',
+         'isPartOf': {'@id': BASE + '#website'}, 'about': {'@id': BASE + '#app'}},
+    ] + (extra_ld or [])
+    alt = social_alt or f'{NAME}: learn to read and write Assamese letters on a river map.'
+    out = f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#FBF4E6">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}assets/social-preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(alt)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{BASE}assets/social-preview.jpg">
+<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/baloo-da-2-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="./" class="brand"><img src="assets/icon.png" width="38" height="38" alt="">{NAME}</a>
+<nav aria-label="Main"><a href="./#inside">The app</a><a href="about.html">About</a><a href="support.html">Support</a></nav></header>
+<main id="main"{' class="prose"' if file != 'index.html' else ''}>
+{body.strip()}
+</main>
+<footer>{NAME} · Made by {DEV} · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></footer>
+</body>
+</html>
+'''
+    (ROOT / file).write_text(out, encoding='utf-8')
+    return url
+
+APP = {
+    '@type': 'MobileApplication', '@id': BASE + '#app', 'name': NAME, 'url': BASE,
+    'description': 'A kids app for learning to read and write the Assamese alphabet: trace letters along the Brahmaputra, hear them, play short games, read Assamese folk tales and discover facts about Assam.',
+    'applicationCategory': 'EducationalApplication', 'operatingSystem': ['iOS', 'Android'],
+    'inLanguage': ['en', 'as'], 'author': {'@id': BASE + '#creator'},
+    'audience': {'@type': 'PeopleAudience', 'suggestedMinAge': 4},
+    'teaches': 'Reading and writing the Assamese alphabet (অসমীয়া বৰ্ণমালা)',
+    'image': BASE + 'assets/icon.png',
+    'screenshot': [BASE + f'assets/{s}.jpg' for s in ('river', 'explainer', 'stories', 'facts')],
+}
+
+FAQ = [
+    (f'What is {NAME}?', f'{NAME} is an app for children, and anyone starting out, to learn to read and write the Assamese alphabet. Each letter sits on a lily pad along the Brahmaputra: you hear it, trace it with a finger, meet a word that starts with it and play a short game. Reviews on river islands bring back letters from earlier units so they stick.'),
+    ('Who is it for?', 'Children about 7 to 16 who grow up with Assamese at home, often outside Assam, and want to read it too. Younger children can play with a grown-up. Adults learning the script are welcome.'),
+    ('Which letters are in the beta?', 'The vowels অ to ঔ and the first row of consonants, ক খ গ ঘ ঙ. More units, the rest of the consonants, vowel signs, numbers and joined letters will follow.'),
+    ('How are the letters taught?', 'Every letter follows the same short path: listen, watch the strokes, trace them, find the letter and its word, then a quick test. A grown-up can let a child who already knows a letter take the test straight away.'),
+    ('What are Aita’s stories?', 'Five folk tales from Burhi Aair Xadhu, the collection Lakshminath Bezbaroa published in 1911, retold in simple English for children. Aita means grandmother in Assamese.'),
+    ('Does the app have ads, accounts or tracking?', 'No. There are no ads, no accounts, no analytics or tracking SDKs, and the app does not connect to the internet to work. Progress stays on the phone.'),
+    ('Does it work offline?', 'Yes. Everything is inside the app. Only the grown-ups links (email, this website) open outside it, behind a simple times-table question.'),
+    ('Can brothers and sisters share one phone?', 'Yes. Up to 5 learners can each have their own progress on one phone. Tap your picture on the river to switch or add one.'),
+    ('Is it free?', 'The first two units and two stories are free. Later, one single payment will open everything for every learner on the phone, for good. No subscription. During the beta everything is open.'),
+    ('Who made it?', f'{DEV}, an independent developer and a parent who wanted his own child to read Assamese. Letters, words and stories are being checked with Assamese teachers.'),
+    ('Where can I get it?', f'It is in beta testing on iPhone and Android. To join, write to {EMAIL}.'),
+]
+
+letters_in = 'অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ ক খ গ ঘ ঙ'.split()
+letters_soon = 'চ ছ জ ঝ ঞ'.split()
+
+index_body = f'''
+<section class="hero"><div>
+<p class="eyebrow">Learn to read Assamese</p>
+<h1><span class="as" lang="as">অ আ ই ঈ</span>One letter at a time, down the Brahmaputra.</h1>
+<p class="intro">{NAME} is a calm, playful app for children to learn the Assamese alphabet: hear each letter, trace it with a finger, and meet a word for it.</p>
+<p>Then curl up with Aita’s stories, old tales from Assam, or tap a bridge on the river to find out where it really is.</p>
+<a class="button" href="mailto:{EMAIL}?subject={NAME}%20beta">Join the beta ↗</a>
+<p class="status">In beta testing on iPhone and Android.</p>
+<ul class="pills"><li>No ads</li><li>No account</li><li>No tracking</li><li>Works offline</li><li>Up to 5 learners</li></ul>
+</div><figure class="phone"><img src="assets/river.jpg" width="590" height="1278" fetchpriority="high" decoding="async" alt="The river map: letters on lily pads along the Brahmaputra, the next letter ঊ glowing, a gamosa on the bank."><figcaption>The river. Every letter is a lily pad.</figcaption></figure></section>
+
+<section id="inside" class="section"><p class="eyebrow">What’s inside</p><h2>A real path through the alphabet.</h2>
+<div class="features">
+<div><span class="dot as" lang="as">অ</span><h3>Hear, trace, play.</h3><p>Each letter: listen to it, watch the strokes, trace them, find it among others, meet a word for it. Five minutes, then a lotus.</p></div>
+<div><span class="dot">⟲</span><h3>Practice that sticks.</h3><p>Islands on the river review the unit, and bring back letters from every unit before it, weakest first. Learning by heart, gently.</p></div>
+<div><span class="dot">i</span><h3>Assam, hidden in the map.</h3><p>Tap the Dhola-Sadiya bridge, a chang ghar, a meji or the gamosa by the river: each opens a small, checked story about Assam.</p></div>
+<div><span class="dot">☾</span><h3>Aita’s stories.</h3><p>Five tales from Lakshminath Bezbaroa’s Burhi Aair Xadhu, retold for children, with night-time pictures and the lesson at the end.</p></div>
+<div><span class="dot">?</span><h3>Assam facts.</h3><p>The one-horned rhino, Majuli, muga silk, the gibbons of Hollongapar: ten facts to collect, each with its source.</p></div>
+<div><span class="dot">♥</span><h3>Made for families.</h3><p>Up to five learners on one phone, each with their own river and stickers. Nothing to sign up for.</p></div>
+</div></section>
+
+<section class="section"><p class="eyebrow">The letters</p><h2>In the beta: the vowels and the <span class="as" lang="as">ক</span> row.</h2>
+<div class="letters" lang="as">{''.join(f'<span>{l}</span>' for l in letters_in)}{''.join(f'<span class="soon">{l}</span>' for l in letters_soon)}</div>
+<p class="note">Green: in the beta. Pale: coming next, with the rest of the consonants, vowel signs (বাৰাখৰী), numbers and joined letters.</p></section>
+
+<section id="preview" class="section"><p class="eyebrow">A look inside</p><h2>Real screens from the app.</h2>
+<div class="screens">
+<figure><img loading="lazy" decoding="async" src="assets/explainer.jpg" width="590" height="1278" alt="A sheet about the Dhola-Sadiya Bridge, named after Bhupen Hazarika, opened by tapping the bridge."><figcaption>Tap a bridge: Dhola-Sadiya.</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="assets/stories.jpg" width="590" height="1278" alt="Aita’s stories: a lamp in the night and a list of folk tales, starting with Long-Legs."><figcaption>Aita’s stories, by lamplight.</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="assets/facts.jpg" width="590" height="1278" alt="An Assam fact card about Umananda, the tiny Peacock Island in the Brahmaputra."><figcaption>Facts to collect.</figcaption></figure>
+</div></section>
+
+<section class="section faq"><p class="eyebrow">Questions parents ask</p><h2>A small explanation.</h2>
+{''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQ)}
+</section>
+
+<section class="closing"><p class="eyebrow">{NAME}</p><h2><span class="as" lang="as">আখৰ</span> means letters.</h2><p>Made by {DEV} for his own child, and for every child who hears Assamese at home. Questions or ideas? <a href="support.html">Get in touch.</a></p></section>
+'''
+
+faq_ld = {'@type': 'FAQPage', '@id': BASE + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}
+
+page('index.html', f'{NAME}: Learn the Assamese Alphabet, Kids App (No Ads)',
+     'A kids app for learning to read and write Assamese letters: hear, trace and play along the Brahmaputra, plus Aita’s folk tales and Assam facts. No ads, accounts or tracking.',
+     'WebPage', index_body, [APP, faq_ld])
+
+about_body = f'''
+<p class="eyebrow">About</p><h1>Why {NAME}?</h1>
+<p class="intro">Lots of children grow up hearing Assamese at home but never learn to read it, especially outside Assam. {NAME} is a small attempt to change that, one letter at a time.</p>
+<h2>What it does</h2>
+<p>Letters sit on lily pads along the Brahmaputra, from Sadiya to Jogighopa. Each unit starts at a real bridge: Dhola-Sadiya, Bogibeel, Kolia Bhomora, Saraighat, Naranarayan Setu. Along the banks are things from Assam to tap and learn about: a chang ghar, Majuli, a meji for Magh Bihu, pitha, Bihu dancers, Kanaklata, the songs of Bhupen Hazarika and Zubeen Garg, and the gamosa.</p>
+<p>Every letter follows the same short path: listen, watch, trace, find, and a quick test. Review islands bring back earlier letters so nothing is forgotten.</p>
+<h2>Content</h2>
+<p>Letters, stroke order, words and stories are being checked with Assamese teachers and can change during the beta. Aita’s stories are retold in English from Lakshminath Bezbaroa’s Burhi Aair Xadhu (1911); Assamese narration by family members is being recorded. Facts and explainers list their sources in the app. Text was drafted with AI assistance and checked and edited by people.</p>
+<h2>The maker</h2>
+<p>{DEV} is an independent developer and a parent. He also made <a href="https://timeflewapp.github.io/">TimeFlew</a>. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p class="note">Headings use Baloo Da 2 (SIL Open Font License, <a href="assets/OFL.txt">licence</a>).</p>
+'''
+page('about.html', f'About {NAME}: Assamese Letters, Stories & the Maker',
+     f'Why {NAME} exists, how it teaches the Assamese alphabet along the Brahmaputra, where its stories and facts come from, and who made it.',
+     'AboutPage', about_body)
+
+support_body = f'''
+<p class="eyebrow">Support</p><h1>Help with {NAME}</h1>
+<p class="intro">Questions, a bug, or a letter that doesn’t look right? Write to <a href="mailto:{EMAIL}?subject={NAME}%20support">{EMAIL}</a>. Screenshots help.</p>
+<h2>Beta testers</h2>
+<p>Thank you! In the app, tap your picture on the river, then <b>Send feedback</b> under “For grown-ups”. It opens your email with the app version filled in. You can also use TestFlight’s or Google Play’s own feedback.</p>
+<h2>Common questions</h2>
+<details><summary>The letters sound strange or English-like.</summary><p>During the beta, letters without a family recording yet are read by the phone’s own voice, which doesn’t speak Assamese well. Recordings are being added unit by unit.</p></details>
+<details><summary>There is no sound.</summary><p>Turn the volume up. The app plays sounds even with the iPhone’s silent switch on, but not when the volume is all the way down or a Bluetooth device is connected elsewhere.</p></details>
+<details><summary>How do I add a brother or sister?</summary><p>Tap your picture on the river, then “Add a brother, sister or friend”. One phone holds up to 5 learners. Switch between them in the same place.</p></details>
+<details><summary>How do I see the quick tour again?</summary><p>Tap your picture on the river, then “Show me around”.</p></details>
+<details><summary>A letter is locked.</summary><p>Letters open in order along the river. A child who already knows a letter can take the test straight away from the letter’s card. In the full version, the first two units are free and one payment opens the rest.</p></details>
+<details><summary>How do I add the letter widget?</summary><p>Long-press the home screen, tap + (iPhone) or Widgets (Android), find {NAME} and add “Letter of the day”.</p></details>
+<details><summary>How do I start over?</summary><p>Progress is kept only on the phone. Deleting the app deletes it. There’s no way for us to restore it, because we never receive it.</p></details>
+<details><summary>A word, spelling or stroke order is wrong.</summary><p>Please tell us. Assamese is taught a little differently in different places; we want the version teachers in Assam use.</p></details>
+<p class="note">Privacy: see the <a href="privacy.html">privacy policy</a>. If you write to us, only include what’s needed; please don’t send children’s details.</p>
+'''
+page('support.html', f'{NAME} Support: Help, Beta Feedback & Contact',
+     f'Get help with {NAME}: sound, adding learners, the tour, the widget and locked letters. Send beta feedback or contact the developer.',
+     'ContactPage', support_body)
+
+privacy_body = f'''
+<p class="eyebrow">Privacy</p><h1>Privacy policy</h1>
+<p>App: {NAME} (iOS and Android)<br>Developer: {DEV}<br>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a><br>Effective: {UPDATED}</p>
+<p class="intro">Short version: {NAME} collects nothing. There are no accounts, ads, analytics or tracking, and the app works without the internet. What a child does in the app stays on the phone.</p>
+<h2>Made for children</h2>
+<p>{NAME} is made for children. We do not collect, use or share personal information from children or anyone else. There is no sign-up, no chat, no social features, no advertising, no in-app links a child can follow without a grown-up, and no third-party SDKs that collect data. This is how we meet the expectations of the Apple Kids Category, Google Play’s Families Policy, COPPA in the United States and the GDPR in Europe.</p>
+<h2>What stays on the phone</h2>
+<ul>
+<li>Each learner’s name (a first name or nickname is enough) and chosen picture.</li>
+<li>Progress: letters learnt and their stars, reviews passed, stories read, facts found, the days the app was used, and whether the quick tour has been seen.</li>
+<li>For the home-screen widget: which letter to show today, shared only with the app’s own widget on the same phone.</li>
+</ul>
+<p>This is kept in the app’s private storage on the device. It is never sent to us or anyone else. We cannot see it, recover it or delete it remotely.</p>
+<h2>What we don’t do</h2>
+<ul>
+<li>No microphone or camera access: the app cannot record audio or take pictures.</li>
+<li>No location, contacts, photos or advertising identifiers.</li>
+<li>No analytics, crash-reporting or advertising SDKs.</li>
+<li>No network requests from the app itself. Letters, sounds, stories and pictures are bundled inside it. Spoken letters use recordings in the app or the phone’s built-in voice, on the device.</li>
+</ul>
+<h2>Links for grown-ups</h2>
+<p>The profile has a “For grown-ups” section with links to send feedback (your email app) and to this website. Each is behind a times-table question so children don’t open them by accident. Once you leave the app, your email provider or browser handles the request; if you email us, we receive what you choose to send and use it only to reply and improve the app.</p>
+<h2>Payments (later)</h2>
+<p>A one-time unlock is planned. It will be handled entirely by the App Store or Google Play, behind the same grown-ups question. We will not see payment details. This policy will be updated before that is released.</p>
+<h2>Beta testing</h2>
+<p>Beta versions are distributed through Apple TestFlight and Google Play testing. Apple and Google may collect crash reports, device information and feedback you choose to send, under their own privacy policies; the app adds nothing of its own.</p>
+<h2>Deleting data</h2>
+<p>Deleting the app deletes everything it stored. Device backups (iCloud, Google) may keep a copy according to your phone’s settings.</p>
+<h2>Changes</h2>
+<p>If a future version changes any of this (for example, an optional cloud backup), we will update this page and the store listings before it ships, and ask for a parent’s consent where the law requires it.</p>
+<h2>This website</h2>
+<p>This website is hosted on GitHub Pages, which logs visitors’ IP addresses for security. The site has no advertising, analytics or cookies. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
+'''
+page('privacy.html', f'{NAME} Privacy Policy: No Data Collected, Made for Children',
+     f'{NAME} collects no personal data: no accounts, ads, analytics or tracking, and no internet needed. Progress stays on the phone. Details for parents, Apple Kids and Google Families.',
+     'WebPage', privacy_body)
+
+notfound = f'''<p class="eyebrow">404</p><h1>This lily pad is empty.</h1><p class="intro">The page you were looking for isn’t here. <a href="./">Back to the river.</a></p>'''
+page('404.html', f'Page not found · {NAME}', f'This page of the {NAME} website does not exist.', 'WebPage', notfound)
+
+pages = ['', 'about.html', 'support.html', 'privacy.html']
+today = datetime.date.today().isoformat()
+(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    ''.join(f'  <url><loc>{BASE}{p}</loc><lastmod>{today}</lastmod></url>\n' for p in pages) + '</urlset>\n', encoding='utf-8')
+(ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n', encoding='utf-8')
+(ROOT / 'llms.txt').write_text(f'''# {NAME}
+
+> {NAME} is a kids app (iOS and Android, in beta) for learning to read and write the Assamese alphabet. Letters are taught along a map of the Brahmaputra river: hear, trace, find and test each letter, with reviews that repeat earlier units. It also has Aita's stories (folk tales from Lakshminath Bezbaroa's Burhi Aair Xadhu, retold in English) and collectable facts about Assam. No ads, accounts, analytics or tracking; works offline. Made by {DEV}.
+
+- [Home]({BASE}): what the app does, letters in the beta, FAQ
+- [About]({BASE}about.html): why it exists, content sources, the maker
+- [Support]({BASE}support.html): help and beta feedback
+- [Privacy]({BASE}privacy.html): collects no data; made for children
+''', encoding='utf-8')
+print('Built', len(pages) + 1, 'pages for', BASE)
