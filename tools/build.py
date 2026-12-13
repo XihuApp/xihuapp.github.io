@@ -8,8 +8,9 @@ import json, html, datetime, pathlib
 NAME = 'Xihu'
 BASE = 'https://xihuapp.github.io/'
 EMAIL = 'tridipchoudhury88@gmail.com'
+FORM = 'https://forms.gle/4M3XUwQqzv2aZK7w6'
 DEV = 'Tridip Choudhury'
-UPDATED = '10 December 2026'
+UPDATED = '13 December 2026'
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def esc(s): return html.escape(s, quote=True)
@@ -149,12 +150,15 @@ page('about.html', f'About {NAME}: Assamese Letters, Stories & the Maker',
 
 support_body = f'''
 <p class="eyebrow">Support</p><h1>Help with {NAME}</h1>
-<p class="intro">Questions, a bug, or a letter that doesn’t look right? Write to <a href="mailto:{EMAIL}?subject={NAME}%20support">{EMAIL}</a>. Screenshots help.</p>
+<p class="intro">Ideas, a bug, or a letter that doesn’t look right? Tell us in the <a href="{FORM}">feedback form ↗</a> (two minutes, no sign-in), or write to <a href="mailto:{EMAIL}?subject={NAME}%20support">{EMAIL}</a>. Screenshots help.</p>
+<p><a class="button" href="{FORM}">Share feedback ↗</a></p>
 <h2>Beta testers</h2>
-<p>Thank you! In the app, tap your picture on the river, then <b>Send feedback</b> under “For grown-ups”. It opens your email with the app version filled in. You can also use TestFlight’s or Google Play’s own feedback.</p>
+<p>Thank you! In the app, tap your picture on the river, then under “For grown-ups”: <b>Share feedback</b> opens the same form, and <b>Report a problem by email</b> opens your email with the app version filled in. You can also use TestFlight’s or Google Play’s own feedback.</p>
 <h2>Common questions</h2>
 <details><summary>The letters sound strange or English-like.</summary><p>During the beta, letters without a family recording yet are read by the phone’s own voice, which doesn’t speak Assamese well. Recordings are being added unit by unit.</p></details>
-<details><summary>There is no sound.</summary><p>Turn the volume up. The app plays sounds even with the iPhone’s silent switch on, but not when the volume is all the way down or a Bluetooth device is connected elsewhere.</p></details>
+<details><summary>There is no sound.</summary><p>On iPhone, {NAME} follows the silent switch: switch it off silent and turn the volume up. On Android, turn the media volume up. Also check that no Bluetooth headphones or speaker are connected elsewhere. Game sounds (taps, pops, cheers) can be switched off under “For grown-ups” → Sound effects; letters and words are always spoken.</p></details>
+<details><summary>Why are some lotuses wilting?</summary><p>Letters come back on a schedule so they stick: a little later, the next day, a few days later, then weeks later. When a learnt letter is due, its lotus wilts. A short warm-up before the next letter, or the “Revive” button on the river, brings it back to bloom. Nothing is lost if a lotus wilts.</p></details>
+<details><summary>My child already speaks Assamese (or hardly hears it).</summary><p>Tap your child’s picture, then under “For grown-ups” choose how much Assamese they hear at home. Children who hear lots get fewer English meanings and more “which letter does this word start with?”; children who hear little get English help and more practice with Assamese words.</p></details>
 <details><summary>How do I add a brother or sister?</summary><p>Tap your picture on the river, then “Add a brother, sister or friend”. One phone holds up to 5 learners. Switch between them in the same place.</p></details>
 <details><summary>How do I see the quick tour again?</summary><p>Tap your picture on the river, then “Show me around”.</p></details>
 <details><summary>A letter is locked.</summary><p>Letters open in order along the river. A child who already knows a letter can take the test straight away from the letter’s card. In the full version, the first two units are free and one payment opens the rest.</p></details>
@@ -188,7 +192,7 @@ privacy_body = f'''
 <li>No network requests from the app itself. Letters, sounds, stories and pictures are bundled inside it. Spoken letters use recordings in the app or the phone’s built-in voice, on the device.</li>
 </ul>
 <h2>Links for grown-ups</h2>
-<p>The profile has a “For grown-ups” section with links to send feedback (your email app) and to this website. Each is behind a times-table question so children don’t open them by accident. Once you leave the app, your email provider or browser handles the request; if you email us, we receive what you choose to send and use it only to reply and improve the app.</p>
+<p>The profile has a “For grown-ups” section with links to a feedback form, to email us, and to this website. Each is behind a times-table question so children don’t open them by accident. Once you leave the app, your browser or email provider handles the request. The feedback form is a Google Form: it does not collect email addresses or require sign-in, and Google processes it under <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. If you fill it in or email us, we receive only what you choose to send and use it only to reply and improve the app. Please don’t include children’s details.</p>
 <h2>Payments (later)</h2>
 <p>A one-time unlock is planned. It will be handled entirely by the App Store or Google Play, behind the same grown-ups question. We will not see payment details. This policy will be updated before that is released.</p>
 <h2>Beta testing</h2>
