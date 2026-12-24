@@ -3,7 +3,7 @@
 Name and address live in two lines below, so renaming the app is a one-line change.
 GitHub Pages serves the generated files in the repo root as they are; no build step runs there.
 """
-import json, html, datetime, pathlib
+import json, html, datetime, hashlib, pathlib, re
 
 NAME = 'Xihu'
 BASE = 'https://xihuapp.github.io/'
@@ -12,6 +12,13 @@ FORM = 'https://forms.gle/4M3XUwQqzv2aZK7w6'
 DEV = 'Tridip Choudhury'
 UPDATED = '23 December 2026'
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+def fresh(text):
+    """Adds ?v=<fingerprint> to our own css, scripts and pictures, so a browser never shows an old copy."""
+    def tag(m):
+        f = ROOT / m.group(2)
+        return m.group(0) if not f.exists() else f'{m.group(1)}{m.group(2)}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}"'
+    return re.sub(r'((?:src|href|data-\w+)=")((?:assets/[\w./-]+|style\.css))"', tag, text)
 
 def esc(s): return html.escape(s, quote=True)
 
@@ -55,7 +62,7 @@ def page(file, title, desc, kind, body, extra_ld=None, social_alt=None):
 </body>
 </html>
 '''
-    (ROOT / file).write_text(out, encoding='utf-8')
+    (ROOT / file).write_text(fresh(out), encoding='utf-8')
     return url
 
 APP = {
@@ -98,7 +105,7 @@ index_body = f'''
 <a class="button" href="mailto:{EMAIL}?subject={NAME}%20beta">Join the beta ↗</a>
 <p class="status">In beta testing on iPhone and Android.</p>
 <ul class="pills"><li>No ads</li><li>No account</li><li>No tracking</li><li>Works offline</li><li>Up to 5 learners</li></ul>
-</div><figure class="phone"><img src="assets/river.jpg" width="590" height="1278" fetchpriority="high" decoding="async" alt="The river map: letters on lily pads along the Brahmaputra, the next letter ঊ glowing, a gamosa on the bank."><figcaption>The river. Every letter is a lily pad.</figcaption></figure></section>
+</div><figure class="phone"><div id="demo" class="demo" data-join="mailto:{EMAIL}?subject={NAME}%20beta" data-stories="assets/stories.jpg" data-facts="assets/facts.jpg"><img src="assets/river.jpg" width="590" height="1278" fetchpriority="high" decoding="async" alt="The river map: letters on lily pads along the Brahmaputra, with Xihu the dolphin beside the next one."></div><figcaption>The river. Every letter is a lily pad.<span id="demo-note" hidden> Try it: tap <span lang="as">অ</span>, hear it, then trace it with your finger. The recordings are by the maker’s family.</span></figcaption></figure></section>
 
 <section id="inside" class="section"><p class="eyebrow">What’s inside</p><h2>A real path through the alphabet.</h2>
 <div class="features">
@@ -131,6 +138,7 @@ index_body = f'''
 </section>
 
 <section class="closing"><p class="eyebrow">{NAME}</p><h2><span class="as" lang="as">শিহু</span>, the river dolphin.</h2><p>Xihu is the Assamese name for the Ganges river dolphin, Assam’s state aquatic animal. In the app, Xihu swims beside every child down the Brahmaputra, waiting at the next letter. Made by {DEV} for his own child, and for every child who hears Assamese at home. Questions or ideas? <a href="support.html">Get in touch.</a></p></section>
+<script src="assets/demo.js" defer></script>
 '''
 
 faq_ld = {'@type': 'FAQPage', '@id': BASE + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}

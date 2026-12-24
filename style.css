@@ -53,3 +53,64 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offs
 .prose li{margin:6px 0;max-width:700px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:30px}.phone{max-width:290px;margin:0 auto}.features{grid-template-columns:1fr;gap:0}.screens{grid-template-columns:1fr 1fr;gap:16px}.section{margin-top:56px}.intro{font-size:21px}nav{gap:14px}.closing{padding:24px}header,main,footer{padding:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* The playable phone (assets/demo.js). Drawn at the app's 390 x 844 and scaled to fit. */
+.demo{position:relative;width:100%}
+.demo.on{aspect-ratio:390/844;border-radius:30px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 50px #16213a22;background:var(--paper)}
+.d-screen{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;font:600 16px/1.4 "Baloo Da 2",system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow:hidden;-webkit-tap-highlight-color:transparent}
+.d-screen img{background:none;border:0;border-radius:0;box-shadow:none;max-width:none;height:auto}
+.d-screen [hidden]{display:none!important}
+.d-screen button,.d-screen a{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+.d-screen button:focus-visible,.d-screen a:focus-visible,.d-river:focus-visible{outline:3px solid #FFC531;outline-offset:2px}
+.d-screen h3{font-size:26px;line-height:1.3;margin:0}.d-screen p{margin:0;font:500 16px/1.5 system-ui,sans-serif;color:var(--muted)}
+.d-screen .mid{text-align:center;align-self:center}
+.d-head{height:64px;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:20px;box-sizing:border-box}
+.d-you,.d-face{width:44px;height:44px;border-radius:50%;background:#FBE3E6;overflow:hidden;flex:none;border:3px solid #fff;box-sizing:border-box}
+.d-screen .d-you img,.d-screen .d-face img{width:102px;margin:-17px 0 0 -3px;display:block}
+.d-count{margin-left:auto;display:flex;align-items:center;gap:5px;background:#fff;border-radius:20px;padding:6px 14px;font-size:16px;box-shadow:0 3px 0 var(--line)}
+.d-river{height:690px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}.d-river::-webkit-scrollbar{display:none}
+.d-map{position:relative;width:390px;height:1130px;background:#E4F2DA url(assets/demo/map.webp) 0 0/390px 1130px}
+.d-map>*{position:absolute}
+.pad{width:96px;height:102px}.pad span{position:absolute;inset:0 0 6px;display:grid;place-items:center;font-size:38px;line-height:1;padding-top:12px;color:#fff}.pad.later span{color:#66829B}
+.pad.now svg circle:last-of-type{transform-origin:48px 48px;animation:d-beat 1.8s ease-in-out infinite}
+.d-tap{transform:translateX(-50%);background:#fff;color:var(--deep);border-radius:14px;padding:3px 14px;font-size:14px;box-shadow:0 3px 0 var(--line);white-space:nowrap;pointer-events:none}
+.d-sign{left:95px;top:14px;width:200px;height:106px;background:#fff!important;border-radius:20px;box-shadow:0 5px 0 #C5D5E3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.d-sign small,.d-cap,.d-know small{font:700 11px/1.5 system-ui,sans-serif;letter-spacing:1.3px;color:#456F8D}.d-sign b{font-size:22px;line-height:1.45}
+.d-bar{display:flex;align-items:center;gap:8px;width:164px;font-size:12px;color:var(--muted)}.d-bar i{flex:1;height:6px;border-radius:3px;background:#E3ECF3;overflow:hidden}.d-bar u{display:block;height:6px;background:#3E9B4F;transition:width .6s}
+.d-sign em{display:flex;align-items:center;gap:4px;font-style:normal;white-space:nowrap;font-size:11px;color:var(--muted)}.d-sign q{quotes:none;display:inline-grid;place-items:center;width:13px;height:13px;vertical-align:1px;line-height:1;border-radius:50%;background:var(--deep);color:#fff;font-size:9px}
+.d-chest{left:136px;top:706px;width:72px;height:72px;border-radius:50%;background:#E6EEF4!important;border:4px solid #fff!important;box-shadow:0 5px 0 #CBD9E5;color:#A08F70!important;display:grid;place-items:center}
+.d-chest.open{background:var(--deep)!important;box-shadow:0 5px 0 var(--deep-dark);color:#FFD66B!important;animation:d-beat 1.8s ease-in-out infinite}
+.d-screen img.d-xihu{width:94px;left:0;top:0;transition:transform 1.3s cubic-bezier(.45,.05,.3,1);pointer-events:none}
+.d-tabs{position:absolute;left:12px;right:12px;bottom:14px;height:66px;display:flex;gap:4px;padding:6px;box-sizing:border-box;border-radius:26px;background:#fff;box-shadow:0 6px 20px #16213a1f}
+.d-tabs button{flex:1;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;line-height:1.3;color:var(--muted)}
+.d-tabs [aria-pressed=true]{background:#EAF2FA;color:var(--deep)}
+.d-tabs.night{background:#1B2150}.d-tabs.night button{color:#B9C0E6}.d-tabs.night [aria-pressed=true]{background:#2E3678;color:#FFD66B}
+.d-screen img.d-pic-tab{position:absolute;inset:0;width:390px;height:844px;border:0;border-radius:0;box-shadow:none}
+.d-veil{position:absolute;inset:0;background:#16213a66;display:flex;align-items:flex-end}
+.d-sheet{position:relative;width:100%;box-sizing:border-box;background:var(--paper);border-radius:30px 30px 0 0;padding:26px 22px 26px;display:flex;flex-direction:column;gap:16px;outline:none;max-height:800px;overflow:hidden}
+.d-sheet.in{animation:d-up .32s cubic-bezier(.2,.8,.3,1)}
+.d-x{position:absolute!important;right:16px;top:16px;z-index:2;width:44px;height:44px;border-radius:50%;background:#E9EFF5!important;color:#5A6577!important;display:grid;place-items:center}
+.d-says{display:flex;align-items:center;gap:12px;padding-right:48px;font:600 20px/1.4 "Baloo Da 2",system-ui!important;color:var(--ink)!important}.d-says .d-face{width:52px;height:52px}
+.d-big{position:relative;align-self:center;width:190px;height:180px;border-radius:44px;background:#fff!important;box-shadow:0 8px 0 var(--line);font-size:110px!important;line-height:1!important;color:var(--deep)!important;display:grid;place-items:center;padding-top:22px!important;box-sizing:border-box}
+.d-big.done{width:140px;height:136px;font-size:78px!important;color:#1E6B30!important;background:#DDF3E2!important;box-shadow:0 7px 0 #B7DEBF}
+.d-big i{position:absolute;right:-12px;bottom:-10px;width:52px;height:52px;border-radius:50%;background:var(--deep);border:4px solid var(--paper);color:#fff;display:grid;place-items:center}
+.d-word{display:flex!important;align-items:center;gap:14px;background:#fff!important;border-radius:22px;padding:10px 14px!important;box-shadow:0 5px 0 var(--line);text-align:left}
+.d-word b{font-size:24px;line-height:1.5;display:block}.d-word em{font-style:normal;color:var(--deep)}.d-word small{font:500 14px/1.3 system-ui;color:var(--muted)}.d-word>i{margin-left:auto;color:var(--deep)}
+.d-pic{width:58px;height:58px;border-radius:16px;background:#EAF2FA;display:grid;place-items:center;font-size:34px;overflow:hidden}.d-screen .d-pic img{width:58px;height:58px}
+.d-btn{display:block;text-align:center;text-decoration:none;background:var(--deep)!important;color:#fff!important;border-radius:30px;padding:14px 20px!important;font-size:20px!important;box-shadow:0 6px 0 var(--deep-dark)}
+.d-btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--deep-dark)}
+.d-btn.green{background:#328544!important;box-shadow:0 6px 0 #236233}.d-btn.soft{background:#E3EFFA!important;color:var(--deep-dark)!important;box-shadow:0 6px 0 #BFD6EA}.d-btn:disabled{opacity:.55}
+.d-board{align-self:center;width:300px;height:300px;border-radius:34px;background:#fff;box-shadow:0 8px 0 var(--line);touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}.d-board svg{width:300px;height:300px;display:block;padding:14px;box-sizing:border-box}
+.d-board .dot{animation:d-pulse 1.1s ease-in-out infinite}
+.d-hint{text-align:center;align-self:center;min-height:24px}
+.d-know{background:#EAF2FA;border-radius:18px;padding:12px 16px;color:var(--ink)!important}.d-know small{display:block}
+.d-read{align-self:center;display:flex;gap:8px;background:#fff;border-radius:34px;box-shadow:0 7px 0 var(--line);padding:18px 26px 6px;font-size:84px;line-height:1.35}.d-read button{line-height:1.35!important;padding:0 6px!important}.d-read.ok{color:#1E6B30;background:#DDF3E2;box-shadow:0 7px 0 #B7DEBF}
+.d-picks{display:flex;gap:12px;padding-bottom:8px}.d-pick{flex:1;height:104px;border-radius:26px;background:#fff!important;box-shadow:0 6px 0 var(--line);font-size:54px!important}.d-pick:disabled{opacity:.35;box-shadow:0 6px 0 #F0A43A}
+.d-emo{align-self:center;font-size:84px;line-height:1.1}
+.d-toast{position:absolute;left:50%;bottom:98px;transform:translate(-50%,10px);background:var(--ink);color:#fff;border-radius:18px;padding:7px 18px;font-size:15px;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}.d-toast.on{opacity:1;transform:translate(-50%,0)}
+.d-conf{position:absolute;inset:0;overflow:hidden;pointer-events:none}.d-conf i{position:absolute;top:-14px;width:9px;height:14px;border-radius:3px;animation:d-fall 1.7s ease-in forwards}
+@keyframes d-beat{50%{transform:scale(1.05)}}
+@keyframes d-pulse{50%{opacity:.55}}
+@keyframes d-up{from{transform:translateY(60%)}}
+@keyframes d-fall{to{transform:translateY(560px) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){.d-screen *{animation:none!important;transition:none!important}}
