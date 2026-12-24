@@ -10,7 +10,7 @@ BASE = 'https://xihuapp.github.io/'
 EMAIL = 'tridipchoudhury88@gmail.com'
 FORM = 'https://forms.gle/4M3XUwQqzv2aZK7w6'
 DEV = 'Tridip Choudhury'
-UPDATED = '23 December 2026'
+UPDATED = '24 December 2026'
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def fresh(text):
@@ -183,8 +183,9 @@ support_body = f'''
 <details><summary>How do I add a brother or sister?</summary><p>Tap your picture on the river, then “Add a brother, sister or friend”. One phone holds up to 5 learners. Switch between them in the same place.</p></details>
 <details><summary>How do I see the quick tour again?</summary><p>Tap your picture on the river, then “Show me around”.</p></details>
 <details><summary>A letter is locked.</summary><p>Letters open in order along the river. A child who already knows a letter can take the test straight away from the letter’s card. In the full version, the first two units are free and one payment opens the rest.</p></details>
-<details><summary>How do I add the letter widget?</summary><p>Long-press the home screen, tap + (iPhone) or Widgets (Android), find {NAME} and add “Letter of the day”.</p></details>
-<details><summary>How do I start over?</summary><p>Progress is kept only on the phone. Deleting the app deletes it. There’s no way for us to restore it, because we never receive it.</p></details>
+<details><summary>How do I add the letter widget?</summary><p>Tap your child’s picture, then under “For grown-ups” tap <b>Add the widget</b>: a small phone shows each step, and on Android the app can add it for you. Or do it yourself: touch and hold an empty spot on the home screen, tap Edit → Add Widget (iPhone; + on older ones) or Widgets (Android), find {NAME} and add “Letter of the day”.</p></details>
+<details><summary>How do I get the latest version?</summary><p>The app tells a grown-up when a newer version is in the store, with an <b>Update</b> button on the river and in the profile. You can also turn on automatic updates in the App Store or Google Play. The version you have is at the bottom of the profile.</p></details>
+<details><summary>How do I start over?</summary><p>Progress is kept only on the phone. Deleting the app deletes it. We can’t restore it, because we never receive it; your phone’s own backup may.</p></details>
 <details><summary>A word, spelling or stroke order is wrong.</summary><p>Please tell us. Assamese is taught a little differently in different places; we want the version teachers in Assam use.</p></details>
 <p class="note">Privacy: see the <a href="privacy.html">privacy policy</a>. If you write to us, only include what’s needed; please don’t send children’s details.</p>
 '''
@@ -211,19 +212,21 @@ privacy_body = f'''
 <li>No camera access, and no recording of children’s answers: the app never listens during lessons.</li>
 <li>No location, contacts, photos or advertising identifiers.</li>
 <li>No analytics, crash-reporting or advertising SDKs.</li>
-<li>No network requests from the app itself. Letters, sounds, stories and pictures are bundled inside it. Spoken letters use recordings in the app or the phone’s built-in voice, on the device.</li>
+<li>No network requests, except the daily check for a new version described below. Letters, sounds, stories and pictures are bundled inside the app. Spoken letters use recordings in the app or the phone’s built-in voice, on the device.</li>
 </ul>
 <h2>Family voices and the microphone</h2>
 <p>A grown-up can record a family member’s voice for the child to hear in the app. This is optional and sits behind the grown-ups question. The phone asks for permission the first time a grown-up taps Record. The microphone is on only while recording, never in the background. Recordings are kept in the app’s private storage on the phone; we never receive them. A grown-up can delete each one in the app at any time. Please record someone only if they agree.</p>
+<h2>Checking for a new version</h2>
+<p>At most once a day, the app asks the store it came from whether a newer version of {NAME} is out, so it can tell a grown-up. On iPhone it asks Apple’s public App Store lookup, and the request contains only the app’s own identifier. On Android it asks Google Play, on the phone. Apple and Google may receive ordinary request information, such as an IP address, and handle it under their own privacy policies. Nothing about the child, their progress or any recordings is sent, and we receive nothing. Without the internet, the check is skipped.</p>
 <h2>Links for grown-ups</h2>
 <p>The profile has a “For grown-ups” section with links to a feedback form, to email us, and to this website. Each is behind a times-table question so children don’t open them by accident. Once you leave the app, your browser or email provider handles the request. The feedback form is a Google Form: it does not collect email addresses or require sign-in, and Google processes it under <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. If you fill it in or email us, we receive only what you choose to send and use it only to reply and improve the app. Please don’t include children’s details.</p>
-<p>A grown-up can also share a short text about the child’s week through the phone’s share sheet, behind the same question. The child’s name is left out unless the grown-up switches it on.</p>
+<p>A grown-up can also share a short text about the child’s week through the phone’s share sheet, behind the same question. The child’s name is left out unless the grown-up switches it on. “Tell another family” shares only a link to this website.</p>
 <h2>Payments (later)</h2>
 <p>A one-time unlock is planned. It will be handled entirely by the App Store or Google Play, behind the same grown-ups question. We will not see payment details. This policy will be updated before that is released.</p>
 <h2>Beta testing</h2>
 <p>Beta versions are distributed through Apple TestFlight and Google Play testing. Apple and Google may collect crash reports, device information and feedback you choose to send, under their own privacy policies; the app adds nothing of its own.</p>
 <h2>Deleting data</h2>
-<p>Deleting the app deletes everything it stored. Device backups (iCloud, Google) may keep a copy according to your phone’s settings.</p>
+<p>Deleting the app deletes everything it stored. Your phone’s own backup (iCloud or Google) may include the app’s progress and family recordings, so they can return on a new phone. You control that in your phone’s settings.</p>
 <h2>Changes</h2>
 <p>If a future version changes any of this (for example, an optional cloud backup), we will update this page and the store listings before it ships, and ask for a parent’s consent where the law requires it.</p>
 <h2>This website</h2>
