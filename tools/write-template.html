@@ -9,7 +9,9 @@
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 @font-face{font-family:"Baloo Da 2";src:url(assets/baloo-da-2-800.woff2) format("woff2");font-weight:800;font-display:swap}
-:root{--paper:#F7FAFC;--ink:#16213A;--muted:#566377;--line:#DDE6EE;--deep:#1E73BE;--dark:#155A96;--pale:#E1EEF9;--letter:#D5DFE8}
+:root{--h:100vh;--paper:#F7FAFC;--ink:#16213A;--muted:#566377;--line:#DDE6EE;--deep:#1E73BE;--dark:#155A96;--pale:#E1EEF9;--letter:#D5DFE8}
+/* Older iPads (before iPadOS 15.4) don't know dvh: they keep 100vh. */
+@supports (height:100dvh){:root{--h:100dvh}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -30,24 +32,26 @@ button:focus-visible,textarea:focus-visible,.file:focus-visible{outline:3px soli
 .muted{color:var(--muted);font-size:15px}
 .warn{background:#FFF3D6;border-radius:14px;padding:12px 16px;margin:12px 0}
 /* writing */
-#write{display:grid;gap:12px;grid-template:auto auto 1fr / minmax(0,1fr);justify-items:center;align-content:start;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#write{display:grid;gap:12px;grid-template:auto auto auto / minmax(0,1fr);justify-items:center;align-content:start;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #top,#tools{width:min(100%,var(--pad))}
 #pad{position:relative;width:var(--pad);height:var(--pad);background:#fff;border-radius:28px;box-shadow:0 0 0 1px var(--line),0 6px 0 var(--line);touch-action:none;cursor:crosshair;overflow:hidden}
-:root{--pad:max(240px,min(calc(100vw - 36px),calc(100dvh - 330px)))}
-#pad svg,#pad canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#tools{display:grid;gap:10px}
+:root{--pad:max(240px,min(calc(100vw - 36px),calc(var(--h) - 330px)))}
+#pad svg,#pad canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+#tools{display:grid;gap:10px;align-content:start}
 #tools .row>button{flex:1 1 130px}
 #tools .main{flex-basis:100%}
 #note{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);resize:vertical;min-height:80px}
 @media (orientation:landscape) and (min-width:760px){
- :root{--pad:max(240px,min(calc(100vw - 400px),calc(100dvh - 48px)))}
+ :root{--pad:max(240px,min(calc(100vw - 400px),calc(var(--h) - 48px)))}
  #write{grid-template:auto 1fr / var(--pad) minmax(280px,340px);justify-content:center;column-gap:26px;justify-items:stretch}
- #pad{grid-area:1/1/3/2}#top{grid-area:1/2;width:auto}#tools{grid-area:2/2;width:auto;align-content:start}
+ #pad,#nopad{grid-area:1/1/3/2}#top{grid-area:1/2;width:auto}#tools{grid-area:2/2;width:auto;align-content:start}
 }
 #thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:18px 0}
 #thumbs button{flex-direction:column;background:#fff;box-shadow:0 0 0 1px var(--line);padding:8px 8px 12px;font-size:15px}
 #thumbs svg{width:100%;aspect-ratio:1}
 #noteBox label{display:block;margin:0 0 10px;font-weight:600}
+/* before iPadOS 14.5 there is no gap between buttons in a row */
+@supports not (inset:0){.row{margin:-5px}.row>*{margin:5px}}
 #said{min-height:26px}
 @media (prefers-reduced-motion:no-preference){button{transition:transform .08s}}
 </style>
@@ -64,6 +68,7 @@ button:focus-visible,textarea:focus-visible,.file:focus-visible{outline:3px soli
 
 <main id="write" class="screen" hidden>
   <div id="top"><div class="row between"><h2 id="which"></h2><span class="muted" id="count"></span></div><div class="muted" data-t="natural"></div></div>
+  <p class="warn" id="nopad" data-t="nopad" hidden></p>
   <div id="pad" role="img"><svg viewBox="0 0 100 100" aria-hidden="true"><path id="shape" fill="#D5DFE8"/></svg><canvas></canvas></div>
   <div id="tools">
     <div class="row"><button id="undo"></button><button id="clear"></button><button id="play"></button></div>
@@ -90,6 +95,7 @@ const T = {
   how2: 'Use as many lines as you normally do. Lift the pen where you normally lift it.',
   how3: 'Play it back. If it is right, tap “Correct”. If not, start again as often as you like.',
   private: 'Your writing stays on this device until you tap Send.', nosave: 'This browser can’t save your work. Please finish and send in one go, without closing the page.',
+  nopad: 'The writing area can’t be shown on this device. Please tell Tridip, and try another phone or tablet.',
   begin: 'Start', resume: 'Carry on', lang: 'অসমীয়া', of: (a, b) => `${a} of ${b}`, letter: c => `Write ${c}`,
   natural: 'Write naturally. We tidy up the lines later.', undo: 'Undo', restore: 'Bring back', clear: 'Start again', play: 'Play it back', stop: 'Stop',
   good: 'Correct, next letter', goodLast: 'Correct, finish', hide: 'Hide the letter', show: 'Show the letter', pen: 'Ignore fingers', finger: 'Allow fingers',
@@ -104,6 +110,7 @@ const T = {
   how2: 'সচৰাচৰ যিমানটা ৰেখাৰে লিখে, সিমানটাই লিখক। য’ত কলম দাঙে, তাতে দাঙিব।',
   how3: 'লিখি উঠি আকৌ চাওক। শুদ্ধ হ’লে “শুদ্ধ” টিপক। নহ’লে যিমানবাৰ ইচ্ছা আকৌ লিখক।',
   private: '“পঠাওক” নিটিপালৈকে আপোনাৰ লিখা এই ডিভাইচতে থাকিব।', nosave: 'এই ব্ৰাউজাৰে লিখা সাঁচি ৰাখিব নোৱাৰে। পৃষ্ঠাটো বন্ধ নকৰাকৈ একেলগে শেষ কৰি পঠাওক।',
+  nopad: 'এই ডিভাইচত লিখা ঠাইখিনি দেখুৱাব নোৱাৰি। ত্ৰিদীপক জনাওক, আৰু আন ফোন বা টেবলেটত চেষ্টা কৰক।',
   begin: 'আৰম্ভ কৰক', resume: 'আগবাঢ়ক', lang: 'English', of: (a, b) => `${a} / ${b}`, letter: c => `${c} লিখক`,
   natural: 'সহজভাৱে লিখক। ৰেখাবোৰ আমি পিছত ঠিক কৰি ল’ম।', undo: 'এটা ৰেখা মচক', restore: 'ঘূৰাই আনক', clear: 'আকৌ আৰম্ভ', play: 'আকৌ চাওক', stop: 'ৰখাওক',
   good: 'শুদ্ধ, পিছৰ আখৰ', goodLast: 'শুদ্ধ, শেষ', hide: 'আখৰটো লুকুৱাওক', show: 'আখৰটো দেখুৱাওক', pen: 'আঙুলি নধৰিব', finger: 'আঙুলিও ধৰিব',
@@ -120,7 +127,7 @@ try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); canSave = true; } catch { canSave = false; $('nosave').hidden = false; } };
 save();
 const t = k => T[store.lang][k], num = n => store.lang === 'as' ? String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) : String(n);
-const work = id => store.work[id] ||= { strokes: [], ok: false, note: '', tool: '', hidden: false };
+const work = id => store.work[id] = store.work[id] || { strokes: [], ok: false, note: '', tool: '', hidden: false };
 const letter = () => LETTERS[store.at], now = () => work(letter().id);
 const isWritten = l => (store.work[l.id]?.ok && store.work[l.id].strokes.length > 0);
 
@@ -128,6 +135,14 @@ const isWritten = l => (store.work[l.id]?.ok && store.work[l.id].strokes.length 
 const pad = $('pad'), canvas = pad.querySelector('canvas'), ctx = canvas.getContext('2d');
 let live = null, pointer = null, touchIds = new Set(), penOnly = false, chose = false, lost = null, playing = 0;
 const INK = '#1E73BE', WIDTH = 4;
+function fitPad() { // if the style rules gave the square no size, work it out here; if even that fails, say so
+  document.documentElement.style.removeProperty('--pad');
+  if (pad.clientWidth < 200 || pad.clientHeight < 200) {
+    const side = innerWidth > innerHeight && innerWidth >= 760;
+    document.documentElement.style.setProperty('--pad', Math.max(240, side ? Math.min(innerWidth - 400, innerHeight - 48) : Math.min(innerWidth - 36, innerHeight - 330)) + 'px');
+  }
+  $('nopad').hidden = pad.clientWidth >= 200 && pad.clientHeight >= 200;
+}
 function fitCanvas() {
   const s = pad.clientWidth, r = Math.min(3, devicePixelRatio || 1);
   if (canvas.width !== Math.round(s * r)) canvas.width = canvas.height = Math.round(s * r);
@@ -227,7 +242,7 @@ function labels() {
 function show(id) {
   for (const s of ['start', 'write', 'end']) $(s).hidden = s !== id;
   scrollTo(0, 0); stop(); live = null; labels();
-  if (id === 'write') { $('shape').setAttribute('d', letter().outline); $('note').value = now().note; $('noteBox').hidden = !now().note; draw(); }
+  if (id === 'write') { $('shape').setAttribute('d', letter().outline); $('note').value = now().note; $('noteBox').hidden = !now().note; fitPad(); draw(); }
   if (id === 'end') ending();
 }
 function open(i) { store.at = i; lost = null; save(); show('write'); }
@@ -269,7 +284,7 @@ $('send').onclick = async () => {
   try { await navigator.share({ files: [file] }); $('said').textContent = t('sent'); } catch (e) { if (e.name !== 'AbortError') $('said').textContent = t('cant'); }
 };
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(result()); $('said').textContent = t('copied'); } catch { $('said').textContent = t('cantCopy'); } };
-addEventListener('resize', () => { if (!$('write').hidden) { live = null; draw(); } });
+addEventListener('resize', () => { if (!$('write').hidden) { live = null; fitPad(); draw(); } });
 if (store.at >= LETTERS.length || store.at < 0) store.at = 0;
 show('start');
 </script>
