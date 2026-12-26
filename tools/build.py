@@ -10,7 +10,7 @@ BASE = 'https://xihuapp.github.io/'
 EMAIL = 'tridipchoudhury88@gmail.com'
 FORM = 'https://forms.gle/4M3XUwQqzv2aZK7w6'
 DEV = 'Tridip Choudhury'
-UPDATED = '24 December 2026'
+UPDATED = '26 December 2026'
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def fresh(text):
@@ -184,6 +184,7 @@ support_body = f'''
 <details><summary>How do I see the quick tour again?</summary><p>Tap your picture on the river, then “Show me around”.</p></details>
 <details><summary>A letter is locked.</summary><p>Letters open in order along the river. A child who already knows a letter can take the test straight away from the letter’s card. In the full version, the first two units are free and one payment opens the rest.</p></details>
 <details><summary>How do I add the letter widget?</summary><p>Tap your child’s picture, then under “For grown-ups” tap <b>Add the widget</b>: a small phone shows each step, and on Android the app can add it for you. Or do it yourself: touch and hold an empty spot on the home screen, tap Edit → Add Widget (iPhone; + on older ones) or Widgets (Android), find {NAME} and add “Letter of the day”.</p></details>
+<details><summary>Can {NAME} remind us to practise?</summary><p>Yes, in the next beta update. Tap your child’s picture, then under “For grown-ups” switch on <b>Daily reminder</b> and choose a time. It shows only on days without practice, makes no sound, and stops by itself if the app isn’t opened for two weeks.</p></details>
 <details><summary>How do I get the latest version?</summary><p>The app tells a grown-up when a newer version is in the store, with an <b>Update</b> button on the river and in the profile. You can also turn on automatic updates in the App Store or Google Play. The version you have is at the bottom of the profile.</p></details>
 <details><summary>How do I start over?</summary><p>Progress is kept only on the phone. Deleting the app deletes it. We can’t restore it, because we never receive it; your phone’s own backup may.</p></details>
 <details><summary>A word, spelling or stroke order is wrong.</summary><p>Please tell us. Assamese is taught a little differently in different places; we want the version teachers in Assam use.</p></details>
@@ -216,6 +217,8 @@ privacy_body = f'''
 </ul>
 <h2>Family voices and the microphone</h2>
 <p>A grown-up can record a family member’s voice for the child to hear in the app. This is optional and sits behind the grown-ups question. The phone asks for permission the first time a grown-up taps Record. The microphone is on only while recording, never in the background. Recordings are kept in the app’s private storage on the phone; we never receive them. A grown-up can delete each one in the app at any time. Please record someone only if they agree.</p>
+<h2>Daily reminder</h2>
+<p>A grown-up can switch on a daily reminder. It is off at first. The phone itself makes and shows these notes from the progress saved on it; nothing is sent to us or anyone else, and the app has no push messages. The notes don’t include the child’s name. Switch it off in the app or in the phone’s settings.</p>
 <h2>Checking for a new version</h2>
 <p>At most once a day, the app asks the store it came from whether a newer version of {NAME} is out, so it can tell a grown-up. On iPhone it asks Apple’s public App Store lookup, and the request contains only the app’s own identifier. On Android it asks Google Play, on the phone. Apple and Google may receive ordinary request information, such as an IP address, and handle it under their own privacy policies. Nothing about the child, their progress or any recordings is sent, and we receive nothing. Without the internet, the check is skipped.</p>
 <h2>Links for grown-ups</h2>
