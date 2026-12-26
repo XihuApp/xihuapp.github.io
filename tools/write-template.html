@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Write the letters · Xihu</title>
+<meta name="theme-color" content="#F7FAFC">
+<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:"Baloo Da 2";src:url(assets/baloo-da-2-800.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--paper:#F7FAFC;--ink:#16213A;--muted:#566377;--line:#DDE6EE;--deep:#1E73BE;--dark:#155A96;--pale:#E1EEF9;--letter:#D5DFE8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+h1,h2,.big{font-family:"Baloo Da 2","Noto Sans Bengali",system-ui,sans-serif;font-weight:800;line-height:1.15;margin:0}
+h1{font-size:34px}h2{font-size:26px}
+button,.file{font:inherit;font-weight:650;color:var(--dark);background:var(--pale);border:0;border-radius:16px;min-height:52px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;-webkit-user-select:none;user-select:none}
+button.main{background:var(--deep);color:#fff;box-shadow:0 4px 0 var(--dark)}
+button.main:active{transform:translateY(2px);box-shadow:0 2px 0 var(--dark)}
+button:disabled{opacity:.45;cursor:default}
+button.link{background:none;color:var(--dark);text-decoration:underline;text-underline-offset:4px;font-weight:550;padding:8px 6px;min-height:44px}
+button:focus-visible,textarea:focus-visible,.file:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.screen{min-height:100%;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.text{max-width:620px;margin:0 auto}
+.text ol,.text ul{padding-left:22px}.text li{margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.muted{color:var(--muted);font-size:15px}
+.warn{background:#FFF3D6;border-radius:14px;padding:12px 16px;margin:12px 0}
+/* writing */
+#write{display:grid;gap:12px;grid-template:auto auto 1fr / minmax(0,1fr);justify-items:center;align-content:start;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#top,#tools{width:min(100%,var(--pad))}
+#pad{position:relative;width:var(--pad);height:var(--pad);background:#fff;border-radius:28px;box-shadow:0 0 0 1px var(--line),0 6px 0 var(--line);touch-action:none;cursor:crosshair;overflow:hidden}
+:root{--pad:max(240px,min(calc(100vw - 36px),calc(100dvh - 330px)))}
+#pad svg,#pad canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tools{display:grid;gap:10px}
+#tools .row>button{flex:1 1 130px}
+#tools .main{flex-basis:100%}
+#note{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);resize:vertical;min-height:80px}
+@media (orientation:landscape) and (min-width:760px){
+ :root{--pad:max(240px,min(calc(100vw - 400px),calc(100dvh - 48px)))}
+ #write{grid-template:auto 1fr / var(--pad) minmax(280px,340px);justify-content:center;column-gap:26px;justify-items:stretch}
+ #pad{grid-area:1/1/3/2}#top{grid-area:1/2;width:auto}#tools{grid-area:2/2;width:auto;align-content:start}
+}
+#thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:18px 0}
+#thumbs button{flex-direction:column;background:#fff;box-shadow:0 0 0 1px var(--line);padding:8px 8px 12px;font-size:15px}
+#thumbs svg{width:100%;aspect-ratio:1}
+#noteBox label{display:block;margin:0 0 10px;font-weight:600}
+#said{min-height:26px}
+@media (prefers-reduced-motion:no-preference){button{transition:transform .08s}}
+</style>
+</head>
+<body>
+<main id="start" class="screen" hidden><div class="text">
+  <h1 data-t="title"></h1>
+  <p data-t="intro"></p>
+  <ol><li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li></ol>
+  <p class="muted" data-t="private"></p>
+  <p class="warn" id="nosave" data-t="nosave" hidden></p>
+  <div class="row"><button class="main" id="begin"></button><button id="lang"></button></div>
+</div></main>
+
+<main id="write" class="screen" hidden>
+  <div id="top"><div class="row between"><h2 id="which"></h2><span class="muted" id="count"></span></div><div class="muted" data-t="natural"></div></div>
+  <div id="pad" role="img"><svg viewBox="0 0 100 100" aria-hidden="true"><path id="shape" fill="#D5DFE8"/></svg><canvas></canvas></div>
+  <div id="tools">
+    <div class="row"><button id="undo"></button><button id="clear"></button><button id="play"></button></div>
+    <div class="row"><button class="main" id="good"></button></div>
+    <div class="row between"><button class="link" id="hide"></button><button class="link" id="pen"></button><button class="link" id="wrong"></button></div>
+    <div id="noteBox" hidden><label for="note" data-t="noteLabel"></label><textarea id="note" maxlength="500"></textarea></div>
+    <div class="row between"><button class="link" id="back"></button><button class="link" id="finish"></button></div>
+  </div>
+</main>
+
+<main id="end" class="screen" hidden><div class="text">
+  <h1 id="endTitle"></h1><p data-t="endText"></p>
+  <div id="thumbs"></div>
+  <div class="row"><button class="main" id="send"></button><button id="copy"></button><a class="file" id="save" download="xihu-letters.txt"></a></div>
+  <p id="said" class="muted" role="status"></p>
+</div></main>
+
+<script>
+const LETTERS = /*LETTERS*/[];
+const T = {
+ en: {
+  title: 'Show us how you write', intro: 'Your writing will teach children in the Xihu app how each Assamese letter is written: which line comes first, and which way it goes.',
+  how1: 'Write on top of the pale letter, the way you would teach a child. You don’t have to stay exactly on it.',
+  how2: 'Use as many lines as you normally do. Lift the pen where you normally lift it.',
+  how3: 'Play it back. If it is right, tap “Correct”. If not, start again as often as you like.',
+  private: 'Your writing stays on this device until you tap Send.', nosave: 'This browser can’t save your work. Please finish and send in one go, without closing the page.',
+  begin: 'Start', resume: 'Carry on', lang: 'অসমীয়া', of: (a, b) => `${a} of ${b}`, letter: c => `Write ${c}`,
+  natural: 'Write naturally. We tidy up the lines later.', undo: 'Undo', restore: 'Bring back', clear: 'Start again', play: 'Play it back', stop: 'Stop',
+  good: 'Correct, next letter', goodLast: 'Correct, finish', hide: 'Hide the letter', show: 'Show the letter', pen: 'Ignore fingers', finger: 'Allow fingers',
+  wrong: 'This letter looks wrong', noteLabel: 'What is wrong, or what should we know?', back: 'Previous letter', finish: 'See all letters',
+  done: 'All done. Thank you!', notDone: (a, b) => `${a} of ${b} letters done`, endText: 'Tap a letter to look at it or write it again. When you are happy, send them.',
+  send: 'Send', copy: 'Copy as text', save: 'Save the file', lines: n => n === 1 ? '1 line' : `${n} lines`, todo: 'Not done yet',
+  sent: 'Passed on. Please check that it arrived.', copied: 'Copied. Paste it into a message.', cant: 'Sharing isn’t possible here. Use “Copy as text” or “Save the file”.', cantCopy: 'Copying didn’t work. Use “Save the file”.', pad: c => `Writing area for the letter ${c}`
+ },
+ as: {
+  title: 'আপুনি কেনেকৈ লিখে দেখুৱাওক', intro: 'আপোনাৰ লিখা চাই শিশুৱে Xihu এপত অসমীয়া আখৰ লিখিবলৈ শিকিব: কোনটো ৰেখা আগতে, আৰু কোন দিশে যায়।',
+  how1: 'পাতল ৰঙৰ আখৰটোৰ ওপৰত লিখক, যেনেকৈ শিশু এটিক শিকাব। একেবাৰে ওপৰে ওপৰে যাব নালাগে।',
+  how2: 'সচৰাচৰ যিমানটা ৰেখাৰে লিখে, সিমানটাই লিখক। য’ত কলম দাঙে, তাতে দাঙিব।',
+  how3: 'লিখি উঠি আকৌ চাওক। শুদ্ধ হ’লে “শুদ্ধ” টিপক। নহ’লে যিমানবাৰ ইচ্ছা আকৌ লিখক।',
+  private: '“পঠাওক” নিটিপালৈকে আপোনাৰ লিখা এই ডিভাইচতে থাকিব।', nosave: 'এই ব্ৰাউজাৰে লিখা সাঁচি ৰাখিব নোৱাৰে। পৃষ্ঠাটো বন্ধ নকৰাকৈ একেলগে শেষ কৰি পঠাওক।',
+  begin: 'আৰম্ভ কৰক', resume: 'আগবাঢ়ক', lang: 'English', of: (a, b) => `${a} / ${b}`, letter: c => `${c} লিখক`,
+  natural: 'সহজভাৱে লিখক। ৰেখাবোৰ আমি পিছত ঠিক কৰি ল’ম।', undo: 'এটা ৰেখা মচক', restore: 'ঘূৰাই আনক', clear: 'আকৌ আৰম্ভ', play: 'আকৌ চাওক', stop: 'ৰখাওক',
+  good: 'শুদ্ধ, পিছৰ আখৰ', goodLast: 'শুদ্ধ, শেষ', hide: 'আখৰটো লুকুৱাওক', show: 'আখৰটো দেখুৱাওক', pen: 'আঙুলি নধৰিব', finger: 'আঙুলিও ধৰিব',
+  wrong: 'আখৰটো ভুল যেন লাগে', noteLabel: 'কি ভুল, বা আমি কি জনা উচিত?', back: 'আগৰ আখৰ', finish: 'সকলো আখৰ চাওক',
+  done: 'হৈ গ’ল। ধন্যবাদ!', notDone: (a, b) => `${b} টাৰ ${a} টা হ’ল`, endText: 'চাবলৈ বা আকৌ লিখিবলৈ আখৰ এটা টিপক। ঠিক থাকিলে পঠাই দিয়ক।',
+  send: 'পঠাওক', copy: 'লিখা হিচাপে কপি কৰক', save: 'ফাইলটো সাঁচক', lines: n => `${num(n)} টা ৰেখা`, todo: 'এতিয়াও হোৱা নাই',
+  sent: 'পঠোৱা হ’ল। পাইছে নে নাই চাই ল’ব।', copied: 'কপি হ’ল। মেছেজত পেষ্ট কৰক।', cant: 'ইয়াৰ পৰা পঠাব নোৱাৰি। “কপি কৰক” বা “ফাইলটো সাঁচক” টিপক।', cantCopy: 'কপি নহ’ল। “ফাইলটো সাঁচক” টিপক।', pad: c => `${c} আখৰ লিখা ঠাই`
+ }
+};
+const $ = id => document.getElementById(id), KEY = 'xihu.write.v1';
+// work[id] = { strokes: [[x, y, ms, x, y, ms, ...], ...], ok, note, tool, hidden }. x and y are in the app's 100 x 100 box.
+let store = { lang: 'en', at: 0, work: {} }, canSave = true;
+try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* start fresh */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); canSave = true; } catch { canSave = false; $('nosave').hidden = false; } };
+save();
+const t = k => T[store.lang][k], num = n => store.lang === 'as' ? String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) : String(n);
+const work = id => store.work[id] ||= { strokes: [], ok: false, note: '', tool: '', hidden: false };
+const letter = () => LETTERS[store.at], now = () => work(letter().id);
+const isWritten = l => (store.work[l.id]?.ok && store.work[l.id].strokes.length > 0);
+
+/* ---------- drawing ---------- */
+const pad = $('pad'), canvas = pad.querySelector('canvas'), ctx = canvas.getContext('2d');
+let live = null, pointer = null, touchIds = new Set(), penOnly = false, chose = false, lost = null, playing = 0;
+const INK = '#1E73BE', WIDTH = 4;
+function fitCanvas() {
+  const s = pad.clientWidth, r = Math.min(3, devicePixelRatio || 1);
+  if (canvas.width !== Math.round(s * r)) canvas.width = canvas.height = Math.round(s * r);
+  ctx.setTransform(canvas.width / 100, 0, 0, canvas.width / 100, 0, 0);
+}
+function line(s, upTo = Infinity) {
+  ctx.strokeStyle = ctx.fillStyle = INK; ctx.lineWidth = WIDTH; ctx.lineCap = ctx.lineJoin = 'round';
+  const n = Math.min(s.length / 3, upTo); if (n < 1) return;
+  if (n < 2) { ctx.beginPath(); ctx.arc(s[0], s[1], WIDTH / 2, 0, 7); ctx.fill(); return; }
+  ctx.beginPath(); ctx.moveTo(s[0], s[1]);
+  for (let i = 1; i < n - 1; i++) ctx.quadraticCurveTo(s[i * 3], s[i * 3 + 1], (s[i * 3] + s[i * 3 + 3]) / 2, (s[i * 3 + 1] + s[i * 3 + 4]) / 2);
+  ctx.lineTo(s[(n - 1) * 3], s[(n - 1) * 3 + 1]); ctx.stroke();
+}
+function badge(s, n) {
+  ctx.fillStyle = '#16213A'; ctx.beginPath(); ctx.arc(s[0], s[1], 3.1, 0, 7); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '700 4.4px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(n, s[0], s[1] + .2);
+}
+function draw() {
+  fitCanvas(); ctx.clearRect(0, 0, 100, 100);
+  const all = now().strokes; all.forEach(s => line(s)); if (live) line(live.pts);
+  all.forEach((s, i) => badge(s, i + 1));
+}
+function stop() { cancelAnimationFrame(playing); playing = 0; $('play').textContent = t('play'); }
+function play() {
+  if (playing) { stop(); draw(); return; }
+  const all = now().strokes; let k = 0, from = performance.now();
+  $('play').textContent = t('stop');
+  const step = time => {
+    // the writer's own speed, but no slower than 1.6 s a line, with a short pause between lines
+    const s = all[k], real = s[s.length - 1] || 1, speed = Math.max(1, real / 1600), at = (time - from) * speed;
+    let n = 1; while (n < s.length / 3 && s[n * 3 + 2] <= at) n++;
+    fitCanvas(); ctx.clearRect(0, 0, 100, 100);
+    for (let i = 0; i < k; i++) line(all[i]); line(s, n);
+    for (let i = 0; i <= k; i++) badge(all[i], i + 1);
+    if (at > real + 350 * speed) { k++; from = time; }
+    if (k < all.length) playing = requestAnimationFrame(step); else { stop(); draw(); }
+  };
+  playing = requestAnimationFrame(step);
+}
+
+/* ---------- pen and finger ---------- */
+function add(e) {
+  const r = live.box, x = +((e.clientX - r.left) / r.width * 100).toFixed(1), y = +((e.clientY - r.top) / r.height * 100).toFixed(1), p = live.pts, n = p.length;
+  if (n && Math.hypot(x - p[n - 3], y - p[n - 2]) < .35) return;
+  p.push(x, y, Math.max(n ? p[n - 1] : 0, Math.round(e.timeStamp - live.from)));
+}
+pad.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (e.pointerType === 'pen' && !penOnly && !chose) { penOnly = true; labels(); } // a pen was used: from now on a resting hand is ignored
+  if (e.pointerType === 'touch' && penOnly) return;
+  if (live) {
+    if (e.pointerType === 'pen' && live.tool === 'touch') live = null; // the hand came down just before the pen
+    else return;                                                      // one line at a time
+  }
+  if (playing) stop();
+  pointer = e.pointerId;
+  live = { pts: [], from: e.timeStamp, tool: e.pointerType, box: pad.getBoundingClientRect() };
+  try { pad.setPointerCapture(pointer); } catch { /* the pointer is already gone */ }
+  add(e); draw();
+});
+pad.addEventListener('pointermove', e => {
+  if (!live || e.pointerId !== pointer) return;
+  e.preventDefault();
+  const between = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+  for (const c of between.length ? between : [e]) add(c);
+  draw();
+});
+function lift(e, keep) {
+  if (!live || e.pointerId !== pointer) return;
+  const w = now();
+  if (keep && live.pts.length) { w.strokes.push(live.pts); w.ok = false; w.tool = live.tool; w.hidden = store.hide === true; lost = null; save(); }
+  live = null; pointer = null; draw(); labels();
+}
+pad.addEventListener('pointerup', e => lift(e, true));
+pad.addEventListener('pointercancel', e => lift(e, e.pointerType === 'pen'));
+// Safari: no scrolling, zooming, magnifier or text selection while writing
+for (const n of ['touchstart', 'touchmove', 'touchend', 'contextmenu', 'selectstart', 'gesturestart']) pad.addEventListener(n, e => e.preventDefault(), { passive: false });
+
+/* ---------- screens ---------- */
+function labels() {
+  document.documentElement.lang = store.lang;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  const w = now(), some = w.strokes.length > 0, last = LETTERS.every((l, i) => i === store.at || isWritten(l));
+  $('begin').textContent = Object.keys(store.work).some(k => store.work[k].strokes.length) ? t('resume') : t('begin');
+  $('lang').textContent = t('lang'); $('lang').lang = store.lang === 'en' ? 'as' : 'en';
+  $('which').textContent = t('letter')(letter().char); $('count').textContent = t('of')(num(store.at + 1), num(LETTERS.length));
+  $('undo').textContent = !some && lost ? t('restore') : t('undo'); $('undo').disabled = !some && !lost;
+  $('clear').textContent = t('clear'); $('clear').disabled = !some; $('play').textContent = playing ? t('stop') : t('play'); $('play').disabled = !some;
+  $('good').textContent = last ? t('goodLast') : t('good'); $('good').disabled = !some;
+  $('hide').textContent = store.hide ? t('show') : t('hide'); $('shape').style.opacity = store.hide ? 0 : 1;
+  $('pen').textContent = penOnly ? t('finger') : t('pen');
+  $('wrong').textContent = t('wrong'); $('back').textContent = t('back'); $('back').disabled = store.at === 0; $('finish').textContent = t('finish');
+  $('send').textContent = t('send'); $('copy').textContent = t('copy'); $('save').textContent = t('save');
+  pad.setAttribute('aria-label', t('pad')(letter().char));
+}
+function show(id) {
+  for (const s of ['start', 'write', 'end']) $(s).hidden = s !== id;
+  scrollTo(0, 0); stop(); live = null; labels();
+  if (id === 'write') { $('shape').setAttribute('d', letter().outline); $('note').value = now().note; $('noteBox').hidden = !now().note; draw(); }
+  if (id === 'end') ending();
+}
+function open(i) { store.at = i; lost = null; save(); show('write'); }
+function ending() {
+  const n = LETTERS.filter(isWritten).length;
+  $('endTitle').textContent = n === LETTERS.length ? t('done') : t('notDone')(num(n), num(LETTERS.length));
+  const NS = 'http://www.w3.org/2000/svg';
+  $('thumbs').replaceChildren(...LETTERS.map((l, i) => {
+    const b = document.createElement('button'), svg = document.createElementNS(NS, 'svg'), w = store.work[l.id]; svg.setAttribute('viewBox', '0 0 100 100');
+    const put = (tag, a, text) => { const el = document.createElementNS(NS, tag); for (const k in a) el.setAttribute(k, a[k]); if (text) el.textContent = text; svg.append(el); };
+    put('path', { d: l.outline, fill: '#D5DFE8' });
+    for (const s of w?.strokes || []) { let d = ''; for (let j = 0; j < s.length; j += 3) d += (j ? 'L' : 'M') + s[j] + ' ' + s[j + 1]; put('path', { d: d + (s.length < 4 ? 'h.1' : ''), fill: 'none', stroke: INK, 'stroke-width': WIDTH, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }); }
+    (w?.strokes || []).forEach((s, j) => { put('circle', { cx: s[0], cy: s[1], r: 5, fill: '#16213A' }); put('text', { x: s[0], y: s[1] + 2.6, 'font-size': 7, 'font-weight': 700, 'text-anchor': 'middle', fill: '#fff' }, String(j + 1)); });
+    b.append(svg, `${l.char} · ${isWritten(l) ? t('lines')(w.strokes.length) : t('todo')}`); b.onclick = () => open(i); return b;
+  }));
+  $('send').disabled = $('copy').disabled = !n; $('save').hidden = !n; $('said').textContent = '';
+  if ($('save').href) URL.revokeObjectURL($('save').href);
+  $('save').href = URL.createObjectURL(new Blob([result()], { type: 'text/plain' }));
+}
+/** The file for the app: only the letters marked Correct, plus any notes. */
+const result = () => JSON.stringify({ xihuLetters: 1, saved: new Date().toISOString().slice(0, 10),
+  letters: LETTERS.filter(l => isWritten(l) || store.work[l.id]?.note).map(l => { const w = store.work[l.id]; return { id: l.id, char: l.char, ok: w.ok, tool: w.tool, hidden: w.hidden, note: w.note, strokes: w.ok ? w.strokes : [] }; }) });
+
+$('lang').onclick = () => { store.lang = store.lang === 'en' ? 'as' : 'en'; save(); labels(); };
+$('begin').onclick = () => { const next = LETTERS.findIndex(l => !isWritten(l)); next < 0 ? show('end') : open(next); };
+$('undo').onclick = () => { stop(); const w = now(); if (w.strokes.length) { w.strokes.pop(); w.ok = false; } else if (lost) { w.strokes = lost; lost = null; } save(); draw(); labels(); };
+$('clear').onclick = () => { stop(); const w = now(); lost = w.strokes; w.strokes = []; w.ok = false; save(); draw(); labels(); };
+$('play').onclick = play;
+$('good').onclick = () => { now().ok = true; save(); let next = LETTERS.findIndex((l, i) => i > store.at && !isWritten(l)); if (next < 0) next = LETTERS.findIndex(l => !isWritten(l)); next < 0 ? show('end') : open(next); };
+$('hide').onclick = () => { store.hide = !store.hide; save(); labels(); };
+$('pen').onclick = () => { penOnly = !penOnly; chose = true; labels(); };
+$('wrong').onclick = () => { $('noteBox').hidden = !$('noteBox').hidden; if (!$('noteBox').hidden) $('note').focus(); };
+$('note').oninput = () => { now().note = $('note').value; save(); };
+$('back').onclick = () => open(store.at - 1);
+$('finish').onclick = () => show('end');
+$('send').onclick = async () => {
+  const file = new File([result()], 'xihu-letters.txt', { type: 'text/plain' });
+  if (!navigator.canShare || !navigator.canShare({ files: [file] })) { $('said').textContent = t('cant'); return; }
+  try { await navigator.share({ files: [file] }); $('said').textContent = t('sent'); } catch (e) { if (e.name !== 'AbortError') $('said').textContent = t('cant'); }
+};
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(result()); $('said').textContent = t('copied'); } catch { $('said').textContent = t('cantCopy'); } };
+addEventListener('resize', () => { if (!$('write').hidden) { live = null; draw(); } });
+if (store.at >= LETTERS.length || store.at < 0) store.at = 0;
+show('start');
+</script>
+</body>
+</html>
