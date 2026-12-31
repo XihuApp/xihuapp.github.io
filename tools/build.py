@@ -67,7 +67,7 @@ def page(file, title, desc, kind, body, extra_ld=None, social_alt=None):
 
 APP = {
     '@type': 'MobileApplication', '@id': BASE + '#app', 'name': NAME, 'url': BASE,
-    'description': 'A kids app for learning to read and write the Assamese alphabet: trace letters along the Brahmaputra, hear them, play short games, read Assamese folk tales and discover facts about Assam.',
+    'description': 'An app for all ages, with children in mind, for learning to read and write the Assamese alphabet: trace letters along the Brahmaputra, hear them, play short games, read Assamese folk tales and discover facts about Assam.',
     'applicationCategory': 'EducationalApplication', 'operatingSystem': ['iOS', 'Android'],
     'inLanguage': ['en', 'as'], 'author': {'@id': BASE + '#creator'},
     'audience': {'@type': 'PeopleAudience', 'suggestedMinAge': 4},
@@ -77,14 +77,14 @@ APP = {
 }
 
 FAQ = [
-    (f'What is {NAME}?', f'{NAME} is an app for children, and anyone starting out, to learn to read and write the Assamese alphabet. Each letter sits on a lily pad along the Brahmaputra: you hear it, trace it with a finger, meet a word that starts with it and play a short game. Reviews on river islands bring back letters from earlier units so they stick.'),
+    (f'What is {NAME}?', f'{NAME} is an app for anyone starting out, most of all children, to learn to read and write the Assamese alphabet. Each letter sits on a lily pad along the Brahmaputra: you hear it, trace it with a finger, meet a word that starts with it and play a short game. Reviews on river islands bring back letters from earlier units so they stick.'),
     ('Why is it called Xihu?', 'Xihu (শিহু, said roughly “hee-hoo”) is what people in Assam call the Ganges river dolphin, which lives in the Brahmaputra and is Assam’s state aquatic animal. In the app, Xihu is the friendly guide who swims along the river of letters.'),
-    ('Who is it for?', 'Children about 7 to 16 who hear Assamese at home, a lot or only a little, often outside Assam, and want to read it too. When you add a child, the app asks how much Assamese they hear and gives more help with meanings, or more of a challenge. Younger children can play with a grown-up. Adults learning the script are welcome.'),
+    ('Who is it for?', 'Anyone who wants to read Assamese, at any age. We expect most learners to be children who hear Assamese at home, a lot or only a little, often outside Assam. When you add a learner, the app asks how much Assamese they hear and gives more help with meanings, or more of a challenge. Younger children can play with a grown-up, and adults learning the script are just as welcome.'),
     ('Which letters are in the beta?', 'The vowels অ to ঔ and the first row of consonants, ক খ গ ঘ ঙ. More units, the rest of the consonants, vowel signs, numbers and joined letters will follow.'),
     ('How are the letters taught?', 'Every letter follows the same short path: listen, watch the strokes, trace them, find the letter and its word, then a quick test. A grown-up can let a child who already knows a letter take the test straight away.'),
-    ('When does my child start reading real words?', 'From the first unit. Once every letter in a word is learnt, the child reads it before hearing it: tap the letters, then pick the picture. The first is আই (mother). There are only a couple of words in the beta, and more open as letters are added.'),
-    ('Can family record their own voices?', 'Yes, in the next beta update. A grown-up can record Aita, Koka or anyone the child loves saying “well done”, or a lesson word, or add a voice note they sent. You can switch between their voice and the app’s original voice at any time. The recordings stay on the phone and can be deleted at any time.'),
-    ('What are Aita’s stories?', 'Five folk tales from Burhi Aair Xadhu, the collection Lakshminath Bezbaroa published in 1911, retold in simple English for children. Aita means grandmother in Assamese.'),
+    ('When does my child start reading real words?', 'From the first unit. Once every letter in a word is learnt, the learner reads it before hearing it: tap the letters, then pick the picture. The first is আই (mother). There are only a couple of words in the beta, and more open as letters are added.'),
+    ('Can family record their own voices?', 'Yes, in the next beta update. A grown-up can record Aita, Koka or anyone the learner loves saying “well done”, or a lesson word, or add a voice note they sent. You can switch between their voice and the app’s original voice at any time. The recordings stay on the phone and can be deleted at any time.'),
+    ('What are Aita’s stories?', 'Five folk tales from Burhi Aair Xadhu, the collection Lakshminath Bezbaroa published in 1911, retold in simple English. Aita means grandmother in Assamese.'),
     ('Does the app have ads, accounts or tracking?', 'No. There are no ads, no accounts, no analytics or tracking SDKs, and the app does not connect to the internet to work. Progress and family recordings stay on the phone.'),
     ('Does it work offline?', 'Yes. Everything is inside the app. Only the grown-ups links (email, this website) open outside it, behind a simple times-table question.'),
     ('Can brothers and sisters share one phone?', 'Yes. Up to 5 learners can each have their own progress on one phone. Tap your picture on the river to switch or add one.'),
@@ -100,7 +100,7 @@ index_body = f'''
 <section class="hero"><div>
 <p class="eyebrow">Learn to read Assamese</p>
 <h1><span class="as" lang="as">অ আ ই ঈ</span>One letter at a time, down the Brahmaputra.</h1>
-<p class="intro">{NAME} is a calm, playful app for children to learn the Assamese alphabet: hear each letter, trace it with a finger, and meet a word for it.</p>
+<p class="intro">{NAME} is a calm, playful way to learn the Assamese alphabet, for children and anyone else starting out: hear each letter, trace it with a finger, and meet a word for it.</p>
 <p>Then curl up with Aita’s stories, old tales from Assam, or tap a bridge on the river to find out where it really is.</p>
 <a class="button" href="mailto:{EMAIL}?subject={NAME}%20beta">Join the beta ↗</a>
 <p class="status">In beta testing on iPhone and Android.</p>
@@ -110,12 +110,12 @@ index_body = f'''
 <section id="inside" class="section"><p class="eyebrow">What’s inside</p><h2>A real path through the alphabet.</h2>
 <div class="features">
 <div><span class="dot as" lang="as">অ</span><h3>Hear, trace, play.</h3><p>Each letter: listen to it, watch the strokes, trace them, find it among others, meet a word for it. Five minutes, then a lotus.</p></div>
-<div><span class="dot as" lang="as" style="font-size:17px">আই</span><h3>“I can read it!”</h3><p>As soon as the letters are learnt, they become a real word. The child reads it first, then hears it. The first one is আই, mother.</p></div>
-<div><span class="dot">♪</span><h3>Family voices.</h3><p>Record Aita or Koka saying “well done!” and your child hears it after a letter. Recordings never leave the phone.</p></div>
-<div><span class="dot">⇄</span><h3>Speaks a lot, or just a little?</h3><p>Say how much Assamese your child hears at home. With little, they get English meanings and more practice with words; with lots, a bit more of a challenge.</p></div>
+<div><span class="dot as" lang="as" style="font-size:17px">আই</span><h3>“I can read it!”</h3><p>As soon as the letters are learnt, they become a real word. You read it first, then hear it. The first one is আই, mother.</p></div>
+<div><span class="dot">♪</span><h3>Family voices.</h3><p>Record Aita or Koka saying “well done!” and hear it after a letter. Recordings never leave the phone.</p></div>
+<div><span class="dot">⇄</span><h3>Speaks a lot, or just a little?</h3><p>Say how much Assamese the learner hears at home. With little, they get English meanings and more practice with words; with lots, a bit more of a challenge.</p></div>
 <div><span class="dot">⟲</span><h3>Practice that sticks.</h3><p>Islands on the river review the unit, and bring back letters from every unit before it, weakest first. Learning by heart, gently.</p></div>
 <div><span class="dot">i</span><h3>Assam, hidden in the map.</h3><p>Tap the Dhola-Sadiya bridge, a chang ghar, a meji or the gamosa by the river: each opens a small, checked story about Assam.</p></div>
-<div><span class="dot">☾</span><h3>Aita’s stories.</h3><p>Five tales from Lakshminath Bezbaroa’s Burhi Aair Xadhu, retold for children, with night-time pictures and the lesson at the end.</p></div>
+<div><span class="dot">☾</span><h3>Aita’s stories.</h3><p>Five tales from Lakshminath Bezbaroa’s Burhi Aair Xadhu, retold in simple English, with night-time pictures and the lesson at the end.</p></div>
 <div><span class="dot">?</span><h3>Assam facts.</h3><p>The one-horned rhino, Majuli, muga silk, the gibbons of Hollongapar: ten facts to collect, each with its source.</p></div>
 <div><span class="dot">♥</span><h3>Made for families.</h3><p>Up to five learners on one phone, each with their own river and stickers. A weekly card shows grown-ups what was learnt.</p></div>
 </div><p class="note">“I can read it!”, family voices and the weekly card arrive with the next beta update.</p></section>
@@ -134,18 +134,18 @@ index_body = f'''
 <figure><img loading="lazy" decoding="async" src="assets/facts.jpg" width="590" height="1278" alt="An Assam fact card about Umananda, the tiny Peacock Island in the Brahmaputra."><figcaption>Facts to collect.</figcaption></figure>
 </div></section>
 
-<section class="section faq"><p class="eyebrow">Questions parents ask</p><h2>A small explanation.</h2>
+<section class="section faq"><p class="eyebrow">Questions families ask</p><h2>A small explanation.</h2>
 {''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQ)}
 </section>
 
-<section class="closing"><p class="eyebrow">{NAME}</p><h2><span class="as" lang="as">শিহু</span>, the river dolphin.</h2><p>Xihu is the Assamese name for the Ganges river dolphin, Assam’s state aquatic animal. In the app, Xihu swims beside every child down the Brahmaputra, waiting at the next letter. Made by {DEV} for his own child, and for every child with a bit of Assam in the family. Questions or ideas? <a href="support.html">Get in touch.</a></p></section>
+<section class="closing"><p class="eyebrow">{NAME}</p><h2><span class="as" lang="as">শিহু</span>, the river dolphin.</h2><p>Xihu is the Assamese name for the Ganges river dolphin, Assam’s state aquatic animal. In the app, Xihu swims beside every learner down the Brahmaputra, waiting at the next letter. Made by {DEV} for his own child, and for everyone with a bit of Assam in the family. Questions or ideas? <a href="support.html">Get in touch.</a></p></section>
 <script src="assets/demo.js" defer></script>
 '''
 
 faq_ld = {'@type': 'FAQPage', '@id': BASE + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}
 
-page('index.html', f'{NAME}: Learn the Assamese Alphabet, Kids App (No Ads)',
-     'A kids app for learning to read and write Assamese letters: hear, trace and play along the Brahmaputra, plus Aita’s folk tales and Assam facts. No ads, accounts or tracking.',
+page('index.html', f'{NAME}: Learn the Assamese Alphabet for All Ages (No Ads)',
+     'Learn to read and write Assamese letters, for children and all ages: hear, trace and play along the Brahmaputra, plus Aita’s folk tales and Assam facts. No ads, accounts or tracking.',
      'WebPage', index_body, [APP, faq_ld])
 
 about_body = f'''
@@ -249,7 +249,7 @@ today = datetime.date.today().isoformat()
 (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n', encoding='utf-8')
 (ROOT / 'llms.txt').write_text(f'''# {NAME}
 
-> {NAME} is a kids app (iOS and Android, in beta) for learning to read and write the Assamese alphabet. Letters are taught along a map of the Brahmaputra river: hear, trace, find and test each letter, with reviews that repeat earlier units; children then read real words made of the letters they know, and families can record their own voices (kept on the phone). It also has Aita's stories (folk tales from Lakshminath Bezbaroa's Burhi Aair Xadhu, retold in English) and collectable facts about Assam. No ads, accounts, analytics or tracking; works offline. Made by {DEV}.
+> {NAME} is an app for all ages, with children as the likely main users (iOS and Android, in beta), for learning to read and write the Assamese alphabet. Letters are taught along a map of the Brahmaputra river: hear, trace, find and test each letter, with reviews that repeat earlier units; learners then read real words made of the letters they know, and families can record their own voices (kept on the phone). It also has Aita's stories (folk tales from Lakshminath Bezbaroa's Burhi Aair Xadhu, retold in English) and collectable facts about Assam. No ads, accounts, analytics or tracking; works offline. Made by {DEV}.
 
 - [Home]({BASE}): what the app does, letters in the beta, FAQ
 - [About]({BASE}about.html): why it exists, content sources, the maker
