@@ -80,10 +80,10 @@ FAQ = [
     (f'What is {NAME}?', f'{NAME} is an app for anyone starting out, most of all children, to learn to read and write the Assamese alphabet. Each letter sits on a lily pad along the Brahmaputra: you hear it, trace it with a finger, meet a word that starts with it and play a short game. Reviews on river islands bring back letters from earlier units so they stick.'),
     ('Why is it called Xihu?', 'Xihu (শিহু, said roughly “hee-hoo”) is what people in Assam call the Ganges river dolphin, which lives in the Brahmaputra and is Assam’s state aquatic animal. In the app, Xihu is the friendly guide who swims along the river of letters.'),
     ('Who is it for?', 'Anyone who wants to read Assamese, at any age. We expect most learners to be children who hear Assamese at home, a lot or only a little, often outside Assam. When you add a learner, the app asks how much Assamese they hear and gives more help with meanings, or more of a challenge. Younger children can play with a grown-up, and adults learning the script are just as welcome.'),
-    ('Which letters are in the beta?', 'The vowels অ to ঔ and the first row of consonants, ক খ গ ঘ ঙ. More units, the rest of the consonants, vowel signs, numbers and joined letters will follow.'),
+    ('Which letters are included?', 'All 52: the 11 vowels অ to ঔ, every row of consonants from ক to য়, and ৎ, অং, অঃ and আঁ. Learners also see how a vowel changes shape when it joins a consonant, as in খে.'),
     ('How are the letters taught?', 'Every letter follows the same short path: listen, watch the strokes, trace them, find the letter and its word, then a quick test. A grown-up can let a child who already knows a letter take the test straight away.'),
-    ('When does my child start reading real words?', 'From the first unit. Once every letter in a word is learnt, the learner reads it before hearing it: tap the letters, then pick the picture. The first is আই (mother). There are only a couple of words in the beta, and more open as letters are added.'),
-    ('Can family record their own voices?', 'Yes, in the next beta update. A grown-up can record Aita, Koka or anyone the learner loves saying “well done”, or a lesson word, or add a voice note they sent. You can switch between their voice and the app’s original voice at any time. The recordings stay on the phone and can be deleted at any time.'),
+    ('When does my child start reading real words?', 'From the first unit. Once every letter in a word is learnt, the learner reads it before hearing it: tap the letters, then pick the picture. The first is আই (mother), and more words open along the river.'),
+    ('Can family record their own voices?', 'Yes. A grown-up can record Aita, Koka or anyone the learner loves saying “well done”, or a lesson word, or add a voice note they sent. You can switch between their voice and the app’s original voice at any time. The recordings stay on the phone and can be deleted at any time.'),
     ('What are Aita’s stories?', 'Five folk tales from Burhi Aair Xadhu, the collection Lakshminath Bezbaroa published in 1911, retold in simple English. Aita means grandmother in Assamese.'),
     ('Does the app have ads, accounts or tracking?', 'No. There are no ads, no accounts, no analytics or tracking SDKs, and the app does not connect to the internet to work. Progress and family recordings stay on the phone.'),
     ('Does it work offline?', 'Yes. Everything is inside the app. Only the grown-ups links (email, this website) open outside it, behind a simple times-table question.'),
@@ -93,8 +93,7 @@ FAQ = [
     ('Where can I get it?', f'It is in beta testing on iPhone and Android. To join, write to {EMAIL}.'),
 ]
 
-letters_in = 'অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ ক খ গ ঘ ঙ'.split()
-letters_soon = 'চ ছ জ ঝ ঞ'.split()
+letters_in = 'অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ ক খ গ ঘ ঙ চ ছ জ ঝ ঞ ট ঠ ড ঢ ণ ত থ দ ধ ন প ফ ব ভ ম য ৰ ল ৱ শ ষ স হ ক্ষ ড় ঢ় য় ৎ অং অঃ আঁ'.split()
 
 index_body = f'''
 <section class="hero"><div>
@@ -118,11 +117,11 @@ index_body = f'''
 <div><span class="dot">☾</span><h3>Aita’s stories.</h3><p>Five tales from Lakshminath Bezbaroa’s Burhi Aair Xadhu, retold in simple English, with night-time pictures and the lesson at the end.</p></div>
 <div><span class="dot">?</span><h3>Assam facts.</h3><p>The one-horned rhino, Majuli, muga silk, the gibbons of Hollongapar: ten facts to collect, each with its source.</p></div>
 <div><span class="dot">♥</span><h3>Made for families.</h3><p>Up to five learners on one phone, each with their own river and stickers. A weekly card shows grown-ups what was learnt.</p></div>
-</div><p class="note">“I can read it!”, family voices and the weekly card arrive with the next beta update.</p></section>
+</div></section>
 
-<section class="section"><p class="eyebrow">The letters</p><h2>In the beta: the vowels and the <span class="as" lang="as">ক</span> row.</h2>
-<div class="letters" lang="as">{''.join(f'<span>{l}</span>' for l in letters_in)}{''.join(f'<span class="soon">{l}</span>' for l in letters_soon)}</div>
-<p class="note">Green: in the beta. Pale: coming next, with the rest of the consonants, vowel signs (বাৰাখৰী), numbers and joined letters.</p></section>
+<section class="section"><p class="eyebrow">The letters</p><h2>All 52, vowels first.</h2>
+<div class="letters" lang="as">{''.join(f'<span>{l}</span>' for l in letters_in)}</div>
+<p class="note">Letters open one after another along the river. On the way, learners see how a vowel changes shape when it joins a consonant: খ and এ make খে.</p></section>
 
 <section id="preview" class="section"><p class="eyebrow">A look inside</p><h2>Real screens from the app.</h2>
 <div class="screens">
@@ -156,7 +155,7 @@ about_body = f'''
 <p>Letters sit on lily pads along the Brahmaputra, from Sadiya to Jogighopa. Each unit starts at a real bridge: Dhola-Sadiya, Bogibeel, Kolia Bhomora, Saraighat, Naranarayan Setu. Along the banks are things from Assam to tap and learn about: a chang ghar, Majuli, a meji for Magh Bihu, pitha, Bihu dancers, Kanaklata, the songs of Bhupen Hazarika and Zubeen Garg, and the gamosa.</p>
 <p>Every letter follows the same short path: listen, watch, trace, find, and a quick test. Review islands bring back earlier letters so nothing is forgotten.</p>
 <h2>Content</h2>
-<p>Letters, stroke order, words and stories are being checked with Assamese teachers and can change during the beta. Aita’s stories are retold in English from Lakshminath Bezbaroa’s Burhi Aair Xadhu (1911); Assamese narration by family members is being recorded. Facts and explainers list their sources in the app. Text was drafted with AI assistance and checked and edited by people.</p>
+<p>Letters, stroke order, words and stories are being checked with Assamese teachers and can still change. Aita’s stories are retold in English from Lakshminath Bezbaroa’s Burhi Aair Xadhu (1911); Assamese narration by family members is being recorded. Facts and explainers list their sources in the app. Text was drafted with AI assistance and checked and edited by people.</p>
 <h2>The maker</h2>
 <p>{DEV} is an independent developer and a parent. He also made <a href="https://timeflewapp.github.io/">TimeFlew</a>. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <p class="note">Headings use Baloo Da 2 (SIL Open Font License, <a href="assets/OFL.txt">licence</a>).</p>
@@ -172,19 +171,19 @@ support_body = f'''
 <h2>Beta testers</h2>
 <p>Thank you! In the app, tap your picture on the river, then under “For grown-ups”: <b>Share feedback</b> opens the same form, and <b>Report a problem by email</b> opens your email with the app version filled in. You can also use TestFlight’s or Google Play’s own feedback.</p>
 <h2>Common questions</h2>
-<details><summary>The letters sound strange or English-like.</summary><p>During the beta, letters without a family recording yet are read by the phone’s own voice, which doesn’t speak Assamese well. Recordings are being added unit by unit.</p></details>
+<details><summary>The letters sound strange or English-like.</summary><p>Letters without a recording yet are read by the phone’s own voice, which doesn’t speak Assamese well. Recordings are being added unit by unit.</p></details>
 <details><summary>There is no sound.</summary><p>On iPhone, {NAME} follows the silent switch: switch it off silent and turn the volume up. On Android, turn the media volume up. Also check that no Bluetooth headphones or speaker are connected elsewhere. Game sounds (taps, pops, cheers) can be switched off under “For grown-ups” → Sound effects; letters and words are always spoken.</p></details>
 <details><summary>Why are some lotuses wilting?</summary><p>Letters come back on a schedule so they stick: a little later, the next day, a few days later, then weeks later. When a learnt letter is due, its lotus wilts. A short warm-up before the next letter, or the “Revive” button on the river, brings it back to bloom. Nothing is lost if a lotus wilts.</p></details>
 <details><summary>My child already speaks Assamese (or hardly hears it).</summary><p>Tap your child’s picture, then under “For grown-ups” choose how much Assamese they hear at home. Children who hear lots get fewer English meanings and more “which letter does this word start with?”; children who hear little get English help and more practice with Assamese words.</p></details>
-<details><summary>How do I record Aita or Koka?</summary><p>In the next beta update: tap your child’s picture, then under “For grown-ups” choose Family voices. Tap “Record a message”, say something kind, choose who is speaking and save. You can keep up to 10 messages, and record any lesson word in your own voice.</p></details>
-<details><summary>How do I go back to the app’s original voice?</summary><p>In the next beta update: in Family voices, each recorded word has a switch between the family’s voice and the original, and “Well done!” has one switch for all its messages. “Use original voices” switches them all. Your recordings are kept until you delete them.</p></details>
+<details><summary>How do I record Aita or Koka?</summary><p>Tap your child’s picture, then under “For grown-ups” choose Family voices. Tap “Record a message”, say something kind, choose who is speaking and save. You can keep up to 10 messages, and record any lesson word in your own voice.</p></details>
+<details><summary>How do I go back to the app’s original voice?</summary><p>In Family voices, each recorded word has a switch between the family’s voice and the original, and “Well done!” has one switch for all its messages. “Use original voices” switches them all. Your recordings are kept until you delete them.</p></details>
 <details><summary>A family voice note won’t play.</summary><p>Some chat apps save voice notes in a format an iPhone can’t play, and Xihu tells you when that happens. Play the note on another phone and record it in Xihu instead.</p></details>
 <details><summary>The microphone is off for Xihu.</summary><p>Open the phone’s Settings, find Xihu and switch the microphone on. Xihu uses it only while a grown-up records a family voice.</p></details>
 <details><summary>How do I add a brother or sister?</summary><p>Tap your picture on the river, then “Add a brother, sister or friend”. One phone holds up to 5 learners. Switch between them in the same place.</p></details>
 <details><summary>How do I see the quick tour again?</summary><p>Tap your picture on the river, then “Show me around”.</p></details>
 <details><summary>A letter is locked.</summary><p>Letters open in order along the river. A child who already knows a letter can take the test straight away from the letter’s card.</p></details>
 <details><summary>How do I add the letter widget?</summary><p>Tap your child’s picture, then under “For grown-ups” tap <b>Add the widget</b>: a small phone shows each step, and on Android the app can add it for you. Or do it yourself: touch and hold an empty spot on the home screen, tap Edit → Add Widget (iPhone; + on older ones) or Widgets (Android), find {NAME} and add “Letter of the day”.</p></details>
-<details><summary>Can {NAME} remind us to practise?</summary><p>Yes, in the next beta update. Tap your child’s picture, then under “For grown-ups” switch on <b>Daily reminder</b> and choose a time. It shows only on days without practice, makes no sound, and stops by itself if the app isn’t opened for two weeks.</p></details>
+<details><summary>Can {NAME} remind us to practise?</summary><p>Yes. Tap your child’s picture, then under “For grown-ups” switch on <b>Daily reminder</b> and choose a time. It shows only on days without practice, makes no sound, and stops by itself if the app isn’t opened for two weeks.</p></details>
 <details><summary>How do I get the latest version?</summary><p>The app tells a grown-up when a newer version is in the store, with an <b>Update</b> button on the river and in the profile. You can also turn on automatic updates in the App Store or Google Play. The version you have is at the bottom of the profile.</p></details>
 <details><summary>How do I start over?</summary><p>Progress is kept only on the phone. Deleting the app deletes it. We can’t restore it, because we never receive it; your phone’s own backup may.</p></details>
 <details><summary>A word, spelling or stroke order is wrong.</summary><p>Please tell us. Assamese is taught a little differently in different places; we want the version teachers in Assam use.</p></details>
@@ -251,7 +250,7 @@ today = datetime.date.today().isoformat()
 
 > {NAME} is an app for all ages, with children as the likely main users (iOS and Android, in beta), for learning to read and write the Assamese alphabet. Letters are taught along a map of the Brahmaputra river: hear, trace, find and test each letter, with reviews that repeat earlier units; learners then read real words made of the letters they know, and families can record their own voices (kept on the phone). It also has Aita's stories (folk tales from Lakshminath Bezbaroa's Burhi Aair Xadhu, retold in English) and collectable facts about Assam. No ads, accounts, analytics or tracking; works offline. Made by {DEV}.
 
-- [Home]({BASE}): what the app does, letters in the beta, FAQ
+- [Home]({BASE}): what the app does, all 52 letters, FAQ
 - [About]({BASE}about.html): why it exists, content sources, the maker
 - [Support]({BASE}support.html): help and beta feedback
 - [Privacy]({BASE}privacy.html): collects no data; for all ages, built to be safe for children
