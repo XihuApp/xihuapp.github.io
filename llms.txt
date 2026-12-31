@@ -5,4 +5,4 @@
 - [Home](https://xihuapp.github.io/): what the app does, letters in the beta, FAQ
 - [About](https://xihuapp.github.io/about.html): why it exists, content sources, the maker
 - [Support](https://xihuapp.github.io/support.html): help and beta feedback
-- [Privacy](https://xihuapp.github.io/privacy.html): collects no data; made for children
+- [Privacy](https://xihuapp.github.io/privacy.html): collects no data; for all ages, built to be safe for children

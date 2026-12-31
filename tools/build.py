@@ -10,7 +10,7 @@ BASE = 'https://xihuapp.github.io/'
 EMAIL = 'tridipchoudhury88@gmail.com'
 FORM = 'https://forms.gle/4M3XUwQqzv2aZK7w6'
 DEV = 'Tridip Choudhury'
-UPDATED = '26 December 2026'
+UPDATED = '31 December 2026'
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def fresh(text):
@@ -197,9 +197,9 @@ page('support.html', f'{NAME} Support: Help, Beta Feedback & Contact',
 privacy_body = f'''
 <p class="eyebrow">Privacy</p><h1>Privacy policy</h1>
 <p>App: {NAME} (iOS and Android)<br>Developer: {DEV}<br>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a><br>Effective: {UPDATED}</p>
-<p class="intro">Short version: {NAME} collects nothing. There are no accounts, ads, analytics or tracking, and the app works without the internet. What a child does in the app stays on the phone.</p>
-<h2>Made for children</h2>
-<p>{NAME} is made for children. We do not collect, use or share personal information from children or anyone else. There is no sign-up, no chat, no social features, no advertising, no in-app links a child can follow without a grown-up, and no third-party SDKs that collect data. This is how we meet the expectations of the Apple Kids Category, Google Play’s Families Policy, COPPA in the United States and the GDPR in Europe.</p>
+<p class="intro">Short version: {NAME} collects nothing. There are no accounts, ads, analytics or tracking, and the app works without the internet. What you or your child do in the app stays on the phone.</p>
+<h2>For all ages, with children in mind</h2>
+<p>Anyone who wants to learn to read Assamese can use {NAME}, at any age. We expect that most of the people using it will be children, so we built the whole app to be safe for them, and everyone gets the same protection. We do not collect, use or share personal information from children or anyone else. There is no sign-up, no chat, no social features, no advertising, no in-app links a child can follow without a grown-up, and no third-party SDKs that collect data. This is how we meet Google Play’s Families Policy, COPPA in the United States and the GDPR in Europe.</p>
 <h2>What stays on the phone</h2>
 <ul>
 <li>Each learner’s name (a first name or nickname is enough) and chosen picture.</li>
@@ -210,21 +210,21 @@ privacy_body = f'''
 <p>This is kept in the app’s private storage on the device. It is never sent to us or anyone else. We cannot see it, recover it or delete it remotely.</p>
 <h2>What we don’t do</h2>
 <ul>
-<li>No camera access, and no recording of children’s answers: the app never listens during lessons.</li>
+<li>No camera access, and no recording of anyone’s answers: the app never listens during lessons.</li>
 <li>No location, contacts, photos or advertising identifiers.</li>
 <li>No analytics, crash-reporting or advertising SDKs.</li>
 <li>No network requests, except the daily check for a new version described below. Letters, sounds, stories and pictures are bundled inside the app. Spoken letters use recordings in the app or the phone’s built-in voice, on the device.</li>
 </ul>
 <h2>Family voices and the microphone</h2>
-<p>A grown-up can record a family member’s voice for the child to hear in the app. This is optional and sits behind the grown-ups question. The phone asks for permission the first time a grown-up taps Record. The microphone is on only while recording, never in the background. Recordings are kept in the app’s private storage on the phone; we never receive them. A grown-up can delete each one in the app at any time. Please record someone only if they agree.</p>
+<p>A grown-up can record a family member’s voice for a learner to hear in the app. This is optional and sits behind the grown-ups question. The phone asks for permission the first time a grown-up taps Record. The microphone is on only while recording, never in the background. Recordings are kept in the app’s private storage on the phone; we never receive them. A grown-up can delete each one in the app at any time. Please record someone only if they agree.</p>
 <h2>Daily reminder</h2>
-<p>A grown-up can switch on a daily reminder. It is off at first. The phone itself makes and shows these notes from the progress saved on it; nothing is sent to us or anyone else, and the app has no push messages. The notes don’t include the child’s name. Switch it off in the app or in the phone’s settings.</p>
+<p>A grown-up can switch on a daily reminder. It is off at first. The phone itself makes and shows these notes from the progress saved on it; nothing is sent to us or anyone else, and the app has no push messages. The notes don’t include the learner’s name. Switch it off in the app or in the phone’s settings.</p>
 <h2>Checking for a new version</h2>
-<p>At most once a day, the app asks the store it came from whether a newer version of {NAME} is out, so it can tell a grown-up. On iPhone it asks Apple’s public App Store lookup, and the request contains only the app’s own identifier. On Android it asks Google Play, on the phone. Apple and Google may receive ordinary request information, such as an IP address, and handle it under their own privacy policies. Nothing about the child, their progress or any recordings is sent, and we receive nothing. Without the internet, the check is skipped.</p>
+<p>At most once a day, the app asks the store it came from whether a newer version of {NAME} is out, so it can tell a grown-up. On iPhone it asks Apple’s public App Store lookup, and the request contains only the app’s own identifier. On Android it asks Google Play, on the phone. Apple and Google may receive ordinary request information, such as an IP address, and handle it under their own privacy policies. Nothing about the learner, their progress or any recordings is sent, and we receive nothing. Without the internet, the check is skipped.</p>
 <h2>Links for grown-ups</h2>
 <p>The profile has a “For grown-ups” section with links to a feedback form, to email us, and to this website. Each is behind a times-table question so children don’t open them by accident. Once you leave the app, your browser or email provider handles the request. The feedback form is a Google Form: it does not collect email addresses or require sign-in, and Google processes it under <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. If you fill it in or email us, we receive only what you choose to send and use it only to reply and improve the app. Please don’t include children’s details.</p>
-<p>A grown-up can also share a short text about the child’s week through the phone’s share sheet, behind the same question. The child’s name is left out unless the grown-up switches it on. “Tell another family” shares only a link to this website.</p>
-<h2>Payments (later)</h2>
+<p>A grown-up can also share a short text about a learner’s week through the phone’s share sheet, behind the same question. The learner’s name is left out unless the grown-up switches it on. “Tell another family” shares only a link to this website.</p>
+<h2>Payments</h2>
 <p>There are none: Xihu sells nothing at the moment, and everything in it is open.</p>
 <h2>Beta testing</h2>
 <p>Beta versions are distributed through Apple TestFlight and Google Play testing. Apple and Google may collect crash reports, device information and feedback you choose to send, under their own privacy policies; the app adds nothing of its own.</p>
@@ -235,8 +235,8 @@ privacy_body = f'''
 <h2>This website</h2>
 <p>This website is hosted on GitHub Pages, which logs visitors’ IP addresses for security. The site has no advertising, analytics or cookies. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
 '''
-page('privacy.html', f'{NAME} Privacy Policy: No Data Collected, Made for Children',
-     f'{NAME} collects no personal data: no accounts, ads, analytics or tracking, and no internet needed. Progress stays on the phone. Details for parents, Apple Kids and Google Families.',
+page('privacy.html', f'{NAME} Privacy Policy: No Data Collected, Safe for Children',
+     f'{NAME} collects no personal data: no accounts, ads, analytics or tracking, and no internet needed. Progress stays on the phone. For all ages, and built to be safe for children.',
      'WebPage', privacy_body)
 
 notfound = f'''<p class="eyebrow">404</p><h1>This lily pad is empty.</h1><p class="intro">The page you were looking for isn’t here. <a href="./">Back to the river.</a></p>'''
@@ -254,6 +254,6 @@ today = datetime.date.today().isoformat()
 - [Home]({BASE}): what the app does, letters in the beta, FAQ
 - [About]({BASE}about.html): why it exists, content sources, the maker
 - [Support]({BASE}support.html): help and beta feedback
-- [Privacy]({BASE}privacy.html): collects no data; made for children
+- [Privacy]({BASE}privacy.html): collects no data; for all ages, built to be safe for children
 ''', encoding='utf-8')
 print('Built', len(pages) + 1, 'pages for', BASE)
