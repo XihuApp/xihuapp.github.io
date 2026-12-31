@@ -88,7 +88,7 @@ FAQ = [
     ('Does the app have ads, accounts or tracking?', 'No. There are no ads, no accounts, no analytics or tracking SDKs, and the app does not connect to the internet to work. Progress and family recordings stay on the phone.'),
     ('Does it work offline?', 'Yes. Everything is inside the app. Only the grown-ups links (email, this website) open outside it, behind a simple times-table question.'),
     ('Can brothers and sisters share one phone?', 'Yes. Up to 5 learners can each have their own progress on one phone. Tap your picture on the river to switch or add one.'),
-    ('Is it free?', 'The first two units and two stories are free. Later, one single payment will open everything for every learner on the phone, for good. No subscription. During the beta everything is open.'),
+    ('Is it free?', 'Yes. All 52 letters, all the stories and family recordings are open, for every learner on the phone. There is nothing to buy, no subscription and no ads.'),
     ('Who made it?', f'{DEV}, an independent developer and a parent who wanted his own child to read Assamese. Letters, words and stories are being checked with Assamese teachers.'),
     ('Where can I get it?', f'It is in beta testing on iPhone and Android. To join, write to {EMAIL}.'),
 ]
@@ -182,7 +182,7 @@ support_body = f'''
 <details><summary>The microphone is off for Xihu.</summary><p>Open the phone’s Settings, find Xihu and switch the microphone on. Xihu uses it only while a grown-up records a family voice.</p></details>
 <details><summary>How do I add a brother or sister?</summary><p>Tap your picture on the river, then “Add a brother, sister or friend”. One phone holds up to 5 learners. Switch between them in the same place.</p></details>
 <details><summary>How do I see the quick tour again?</summary><p>Tap your picture on the river, then “Show me around”.</p></details>
-<details><summary>A letter is locked.</summary><p>Letters open in order along the river. A child who already knows a letter can take the test straight away from the letter’s card. In the full version, the first two units are free and one payment opens the rest.</p></details>
+<details><summary>A letter is locked.</summary><p>Letters open in order along the river. A child who already knows a letter can take the test straight away from the letter’s card.</p></details>
 <details><summary>How do I add the letter widget?</summary><p>Tap your child’s picture, then under “For grown-ups” tap <b>Add the widget</b>: a small phone shows each step, and on Android the app can add it for you. Or do it yourself: touch and hold an empty spot on the home screen, tap Edit → Add Widget (iPhone; + on older ones) or Widgets (Android), find {NAME} and add “Letter of the day”.</p></details>
 <details><summary>Can {NAME} remind us to practise?</summary><p>Yes, in the next beta update. Tap your child’s picture, then under “For grown-ups” switch on <b>Daily reminder</b> and choose a time. It shows only on days without practice, makes no sound, and stops by itself if the app isn’t opened for two weeks.</p></details>
 <details><summary>How do I get the latest version?</summary><p>The app tells a grown-up when a newer version is in the store, with an <b>Update</b> button on the river and in the profile. You can also turn on automatic updates in the App Store or Google Play. The version you have is at the bottom of the profile.</p></details>
@@ -225,7 +225,7 @@ privacy_body = f'''
 <p>The profile has a “For grown-ups” section with links to a feedback form, to email us, and to this website. Each is behind a times-table question so children don’t open them by accident. Once you leave the app, your browser or email provider handles the request. The feedback form is a Google Form: it does not collect email addresses or require sign-in, and Google processes it under <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. If you fill it in or email us, we receive only what you choose to send and use it only to reply and improve the app. Please don’t include children’s details.</p>
 <p>A grown-up can also share a short text about the child’s week through the phone’s share sheet, behind the same question. The child’s name is left out unless the grown-up switches it on. “Tell another family” shares only a link to this website.</p>
 <h2>Payments (later)</h2>
-<p>A one-time unlock is planned. It will be handled entirely by the App Store or Google Play, behind the same grown-ups question. We will not see payment details. This policy will be updated before that is released.</p>
+<p>There are none: Xihu sells nothing at the moment, and everything in it is open.</p>
 <h2>Beta testing</h2>
 <p>Beta versions are distributed through Apple TestFlight and Google Play testing. Apple and Google may collect crash reports, device information and feedback you choose to send, under their own privacy policies; the app adds nothing of its own.</p>
 <h2>Deleting data</h2>
